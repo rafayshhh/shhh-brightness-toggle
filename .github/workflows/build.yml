@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Build Fabric Mod (Java 25)
+    name: Build Fabric Mod (26.1)
     runs-on: ubuntu-latest
 
     steps:

@@ -3,12 +3,12 @@
 	"id": "shhh-brightness-toggle",
 	"version": "${version}",
 	"name": "Shhh Brightness Toggle",
-	"description": "A simple client-side brightness mod for Minecraft 26.1.1. Lets you toggle fullbright with a keybind, step the brightness level up and down, and adjust settings in-game.",
+	"description": "A simple client-side brightness mod for Minecraft 26.1. Lets you toggle fullbright with a keybind, step the brightness level up and down, and adjust settings in-game.",
 	"authors": [
 		"RafayShhh"
 	],
 	"contact": {
-		"homepage": "https://modrinth.com/mod/shhh-brightness-toggle",
+		"homepage": "https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle",
 		"sources": "https://github.com/rafayshhh/shhh-brightness-toggle",
 		"issues": "https://github.com/rafayshhh/shhh-brightness-toggle/issues"
 	},
@@ -31,7 +31,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "=26.1.1",
+		"minecraft": "=26.1",
 		"java": ">=25",
 		"fabric-api": "*"
 	},
