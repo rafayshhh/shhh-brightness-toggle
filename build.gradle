@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 	id 'maven-publish'
 }
 
@@ -73,7 +73,7 @@ publishing {
 }
 
 tasks.matching { it.name in ["runClient", "runServer"] }.configureEach {
-	def java21Path = System.getenv("APPDATA") + "/.minecraft/runtime/java-runtime-epsilon/windows/java-runtime-epsilon/bin/java.exe"
+	def java21Path = System.getenv("APPDATA") + "/.minecraft/runtime/java-runtime-delta/windows/java-runtime-delta/bin/java.exe"
 	if (new File(java21Path).exists()) {
 		executable = java21Path
 	}

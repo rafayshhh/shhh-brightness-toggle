@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 /**
  * Mixin into LightTexture.updateLightTexture to scale the lightmap night-vision factor
  * cleanly without potion icons, particle effects, or modifying game options.
- * Adapted for Minecraft 1.21.1 (Holder<MobEffect> registry architecture).
+ * Adapted for Minecraft 1.21.5 (Holder<MobEffect> registry architecture).
  */
 @Mixin(LightTexture.class)
 public class LightTextureMixin {
