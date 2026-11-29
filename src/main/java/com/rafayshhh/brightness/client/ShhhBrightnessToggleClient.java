@@ -81,7 +81,7 @@ public class ShhhBrightnessToggleClient {
             Commands.literal("shhh")
                 .executes(ctx -> {
                     Minecraft mc = Minecraft.getInstance();
-                    mc.tell(() -> mc.setScreen(new ShhhBrightnessConfigScreen(null)));
+                    mc.execute(() -> mc.setScreen(new ShhhBrightnessConfigScreen(null)));
                     return 1;
                 })
                 .then(Commands.literal("toggle")

@@ -38,7 +38,7 @@ public class ShhhBrightnessToggle {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         ShhhBrightnessConfig.load();
-        LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 1.20.1 (Forge).");
+        LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 1.19.2 (Forge).");
     }
 
     private void clientSetup(FMLClientSetupEvent event) {

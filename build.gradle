@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.rafayshhh.brightness'
-version = '1.0.0+mc1.20.1-forge'
+version = '1.0.0+mc1.19.2-forge'
 base.archivesName = 'shhh-brightness-toggle'
 
 repositories {
@@ -54,10 +54,10 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 unimined.minecraft {
-    version '1.20.1'
+    version '1.19.2'
 
     minecraftForge {
-        loader '47.3.0'
+        loader '43.5.0'
         mixinConfig 'shhh-brightness-toggle.mixins.json'
     }
 

@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[47,)"
+loaderVersion="[43,)"
 license="MIT"
 issueTrackerURL="https://github.com/rafayshhh/shhh-brightness-toggle/issues"
 
@@ -7,11 +7,11 @@ issueTrackerURL="https://github.com/rafayshhh/shhh-brightness-toggle/issues"
 modId="shhh_brightness_toggle"
 version="${version}"
 displayName="Shhh Brightness Toggle"
-displayURL="https://github.com/rafayshhh/shhh-brightness-toggle"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle"
 logoFile="assets/shhh-brightness-toggle/icon.png"
 authors="RafayShhh"
 description='''
-A simple client-side brightness and fullbright mod for Minecraft 1.20.1 on Minecraft Forge.
+A simple client-side brightness and fullbright mod for Minecraft 1.19.2 on Minecraft Forge.
 Lets you toggle fullbright with a keybind, step the brightness level up and down, and adjust settings in-game.
 '''
 
@@ -21,13 +21,13 @@ config="shhh-brightness-toggle.mixins.json"
 [[dependencies.shhh_brightness_toggle]]
     modId="forge"
     mandatory=true
-    versionRange="[47,)"
+    versionRange="[43,)"
     ordering="NONE"
-    side="BOTH"
+    side="CLIENT"
 
 [[dependencies.shhh_brightness_toggle]]
     modId="minecraft"
     mandatory=true
-    versionRange="[1.20.1,1.20.2)"
+    versionRange="[1.19.2,1.19.3)"
     ordering="NONE"
-    side="BOTH"
+    side="CLIENT"
