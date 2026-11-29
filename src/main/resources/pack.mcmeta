@@ -1,6 +1,7 @@
 {
   "pack": {
     "description": "Shhh Brightness Toggle resources",
-    "pack_format": 15
+    "min_format": [75, 0],
+    "max_format": [120, 0]
   }
 }

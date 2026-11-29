@@ -3,25 +3,27 @@ package com.rafayshhh.brightness.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.rafayshhh.brightness.client.config.ShhhBrightnessConfig;
 import com.rafayshhh.brightness.client.gui.ShhhBrightnessConfigScreen;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.TextColor;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.RegisterClientCommandsEvent;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraft.resources.Identifier;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class ShhhBrightnessToggleClient {
     public static final String MOD_ID = "shhh_brightness_toggle";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-    public static final String CATEGORY = "key.category.shhh-brightness-toggle.main";
+
+    public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(
+        Identifier.fromNamespaceAndPath("shhh-brightness-toggle", "main")
+    );
 
     public static final KeyMapping TOGGLE_KEY = new KeyMapping(
         "key.shhh-brightness-toggle.toggle",
@@ -41,23 +43,11 @@ public class ShhhBrightnessToggleClient {
         CATEGORY
     );
 
-    public static volatile boolean isMixinActive = false;
-    private static boolean hasWarned = false;
-    private static int diagnosticTicks = 0;
-
-    public static void saveVanillaGamma() {
-    }
-
-    public static void restoreVanillaGamma() {
-    }
-
-    public static void resetDiagnostic() {
-        isMixinActive = false;
-        hasWarned = false;
-        diagnosticTicks = 0;
-    }
+    private static double savedGamma = 1.0;
+    private static boolean hasSavedGamma = false;
 
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
+        event.registerCategory(CATEGORY);
         event.register(TOGGLE_KEY);
         event.register(INCREASE_KEY);
         event.register(DECREASE_KEY);
@@ -65,14 +55,16 @@ public class ShhhBrightnessToggleClient {
 
     @SubscribeEvent
     public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
-        saveVanillaGamma();
-        resetDiagnostic();
+        Minecraft client = Minecraft.getInstance();
+        if (ShhhBrightnessConfig.get().enabled) {
+            saveVanillaGamma(client);
+            applyState();
+        }
     }
 
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
-        restoreVanillaGamma();
-        resetDiagnostic();
+        restoreVanillaGamma(Minecraft.getInstance());
     }
 
     @SubscribeEvent
@@ -81,7 +73,7 @@ public class ShhhBrightnessToggleClient {
             Commands.literal("shhh")
                 .executes(ctx -> {
                     Minecraft mc = Minecraft.getInstance();
-                    mc.tell(() -> mc.setScreen(new ShhhBrightnessConfigScreen(null)));
+                    mc.execute(() -> mc.setScreenAndShow(new ShhhBrightnessConfigScreen(null)));
                     return 1;
                 })
                 .then(Commands.literal("toggle")
@@ -89,10 +81,11 @@ public class ShhhBrightnessToggleClient {
                         ShhhBrightnessConfig config = ShhhBrightnessConfig.get();
                         config.enabled = !config.enabled;
                         ShhhBrightnessConfig.save();
-                        resetDiagnostic();
 
                         Minecraft client = Minecraft.getInstance();
                         if (config.enabled) {
+                            saveVanillaGamma(client);
+                            applyState();
                             int percent = Math.round(config.level * 100.0f);
                             sendFeedback(
                                 client,
@@ -100,6 +93,7 @@ public class ShhhBrightnessToggleClient {
                                 getLevelColor(config.level)
                             );
                         } else {
+                            restoreVanillaGamma(client);
                             sendFeedback(
                                 client,
                                 Component.translatable("shhh-brightness-toggle.message.off"),
@@ -113,13 +107,9 @@ public class ShhhBrightnessToggleClient {
     }
 
     @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) {
-            return;
-        }
-
+    public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft client = Minecraft.getInstance();
-        if (client.player == null) {
+        if (client.player == null || client.options == null) {
             return;
         }
 
@@ -127,9 +117,10 @@ public class ShhhBrightnessToggleClient {
             ShhhBrightnessConfig config = ShhhBrightnessConfig.get();
             config.enabled = !config.enabled;
             ShhhBrightnessConfig.save();
-            resetDiagnostic();
 
             if (config.enabled) {
+                saveVanillaGamma(client);
+                applyState();
                 int percent = Math.round(config.level * 100.0f);
                 sendFeedback(
                     client,
@@ -137,6 +128,7 @@ public class ShhhBrightnessToggleClient {
                     getLevelColor(config.level)
                 );
             } else {
+                restoreVanillaGamma(client);
                 sendFeedback(
                     client,
                     Component.translatable("shhh-brightness-toggle.message.off"),
@@ -148,13 +140,14 @@ public class ShhhBrightnessToggleClient {
         while (INCREASE_KEY.consumeClick()) {
             ShhhBrightnessConfig config = ShhhBrightnessConfig.get();
             if (!config.enabled) {
+                saveVanillaGamma(client);
                 config.enabled = true;
-                resetDiagnostic();
             }
             float next = Math.min(1.0f, (float) Math.round((config.level + 0.1f) * 10.0f) / 10.0f);
             config.level = next;
             ShhhBrightnessConfig.save();
 
+            applyState();
             int percent = Math.round(next * 100.0f);
             sendFeedback(
                 client,
@@ -166,13 +159,14 @@ public class ShhhBrightnessToggleClient {
         while (DECREASE_KEY.consumeClick()) {
             ShhhBrightnessConfig config = ShhhBrightnessConfig.get();
             if (!config.enabled) {
+                saveVanillaGamma(client);
                 config.enabled = true;
-                resetDiagnostic();
             }
             float next = Math.max(0.1f, (float) Math.round((config.level - 0.1f) * 10.0f) / 10.0f);
             config.level = next;
             ShhhBrightnessConfig.save();
 
+            applyState();
             int percent = Math.round(next * 100.0f);
             sendFeedback(
                 client,
@@ -181,21 +175,34 @@ public class ShhhBrightnessToggleClient {
             );
         }
 
-        if (ShhhBrightnessConfig.get().enabled && !isMixinActive && !client.isPaused()) {
-            diagnosticTicks++;
-            if (diagnosticTicks >= 100 && !hasWarned) {
-                hasWarned = true;
-                LOGGER.warn("Shhh Brightness Toggle: the lightmap hook did not run. Another mod (for example a lighting mod) may be replacing it.");
-                client.player.displayClientMessage(
-                    Component.literal("Shhh Brightness Toggle: the lightmap hook did not run. Another mod (for example a lighting mod) may be replacing it.")
-                        .withStyle(ChatFormatting.GOLD),
-                    false
-                );
-                client.player.displayClientMessage(
-                    Component.literal("Shhh Brightness Toggle: the lightmap hook did not run. Another mod may be replacing it.")
-                        .withStyle(ChatFormatting.RED),
-                    true
-                );
+        if (ShhhBrightnessConfig.get().enabled && client.options.gamma().get() < 1.0) {
+            client.options.gamma().set(1.0);
+        }
+    }
+
+    public static synchronized void saveVanillaGamma(Minecraft client) {
+        if (!hasSavedGamma && client != null && client.options != null) {
+            double current = client.options.gamma().get();
+            if (current <= 1.0) {
+                savedGamma = current;
+                hasSavedGamma = true;
+            }
+        }
+    }
+
+    public static synchronized void restoreVanillaGamma(Minecraft client) {
+        if (hasSavedGamma && client != null && client.options != null) {
+            client.options.gamma().set(savedGamma);
+            hasSavedGamma = false;
+        }
+    }
+
+    public static void applyState() {
+        Minecraft client = Minecraft.getInstance();
+        if (client != null && client.options != null && ShhhBrightnessConfig.get().enabled) {
+            saveVanillaGamma(client);
+            if (client.options.gamma().get() < 1.0) {
+                client.options.gamma().set(1.0);
             }
         }
     }
@@ -209,7 +216,7 @@ public class ShhhBrightnessToggleClient {
     }
 
     public static int getLevelColor(float level) {
-        float t = Math.max(0.0f, Math.min(1.0f, (level - 0.1f) / 0.9f));
+        float t = Math.clamp((level - 0.1f) / 0.9f, 0.0f, 1.0f);
         int r;
         int g;
         int b;
@@ -233,9 +240,9 @@ public class ShhhBrightnessToggleClient {
         }
 
         if (ShhhBrightnessConfig.get().coloredText) {
-            message.withStyle(style -> style.withColor(TextColor.fromRgb(rgbColor)));
+            message.withColor(rgbColor);
         }
 
-        client.player.displayClientMessage(message, true);
+        client.player.sendOverlayMessage(message);
     }
 }
