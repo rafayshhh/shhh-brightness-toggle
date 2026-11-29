@@ -26,17 +26,27 @@
 | Minecraft Version | Mod Loader | Status | Branch |
 | :--- | :--- | :--- | :--- |
 | 26.3 | Fabric | Released | [`main`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/main) |
+| 26.3 | NeoForge | Released | [`mc/26.3-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.3-neoforge) |
 | 26.2 | Fabric | Released | [`mc/26.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.2) |
 | 26.1.2 | Fabric | Released | [`mc/26.1.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.1.2) |
 | 26.1.1 | Fabric | Released | [`mc/26.1.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.1.1) |
+| 26.1 | Fabric | Released | [`mc/26.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.1) |
+| 1.21.11 | Fabric | Released | [`mc/1.21.11`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.11) |
+| 1.21.10 | Fabric | Released | [`mc/1.21.10`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.10) |
+| 1.21.8 | Fabric | Released | [`mc/1.21.8`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.8) |
+| 1.21.5 | Fabric | Released | [`mc/1.21.5`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.5) |
+| 1.21.4 | Fabric | Released | [`mc/1.21.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.4) |
 | 1.21.1 | Fabric | Released | [`mc/1.21.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.1) |
+| 1.21.1 | NeoForge | Released | [`mc/1.21.1-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.1-neoforge) |
 | 1.21 | Fabric | Released | [`mc/1.21.0`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.0) |
+| 1.20.6 | Fabric | Released | [`mc/1.20.6`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.6) |
 | 1.20.4 | Fabric | Released | [`mc/1.20.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.4) |
 | 1.20.2 | Fabric | Released | [`mc/1.20.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.2) |
 | 1.20.1 | Fabric | Released | [`mc/1.20.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.1) |
 | 1.20.1 | Forge | Released | [`mc/1.20.1-forge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.1-forge) |
 | 1.19.4 | Fabric | Released | [`mc/1.19.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.19.4) |
 | 1.19.2 | Fabric | Released | [`mc/1.19.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.19.2) |
+| 1.19.2 | Forge | Released | [`mc/1.19.2-forge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.19.2-forge) |
 | 1.18.2 | Fabric | Released | [`mc/1.18.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.18.2) |
 | 1.16.5 | Fabric | Released | [`mc/1.16.5`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.16.5) |
 | 1.12.2 | Forge | Released | [`mc/1.12.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.12.2) |
@@ -100,7 +110,7 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 
 ---
 
-## In-Game Commands
+## In-Game Commands (NeoForge & Forge)
 
 - `/shhh`: Opens the in-game configuration GUI.
 - `/shhh toggle`: Toggles fullbright state directly from chat.
