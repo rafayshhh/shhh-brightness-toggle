@@ -13,18 +13,24 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Main client entrypoint for Shhh Brightness Toggle (Minecraft 1.20.1).
+ * Main client entrypoint for Shhh Brightness Toggle (Minecraft 1.21.11).
  * Option B: Pure lightmap night-vision scaling via LightTextureMixin.
  * Includes safe diagnostics to detect silent mixin failures without per-frame overhead.
  */
 public class ShhhBrightnessToggleClient implements ClientModInitializer {
 	public static final String MOD_ID = "shhh-brightness-toggle";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-	public static final String CATEGORY = "key.category.shhh-brightness-toggle.main";
+
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(id("main"));
 
 	// Keybind 1: Toggle Fullbright ON/OFF (Default: B)
 	public static final KeyMapping TOGGLE_KEY = KeyBindingHelper.registerKeyBinding(
@@ -85,7 +91,7 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 		// 1. Initialize configuration from disk
 		ShhhBrightnessConfig.load();
 
-		LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 1.21.1 (Lightmap Night-Vision Scaling).");
+		LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 1.21.11 (Lightmap Night-Vision Scaling).");
 
 		// 2. Lifecycle hooks for state consistency and diagnostic reset
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
