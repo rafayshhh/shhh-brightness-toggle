@@ -5,22 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0+mc1.21.1] - 2026-11-25
+## [1.0.0+mc1.21.8] - 2026-11-29
 
 ### Ported
-- Initial port of Shhh Brightness Toggle to Minecraft 1.21.1 on Fabric.
-- Compiled against Java 21, Fabric Loader >=0.14.21, and Fabric API 0.102.1+1.21.1 with official Mojang mappings.
-- Adapted `LightTextureMixin` to support Minecraft 1.20.5+ `Holder<MobEffect>` registry architecture.
+- Initial port of Shhh Brightness Toggle to Minecraft 1.21.8 on Fabric.
+- Compiled against Java 21, Fabric Loader >=0.16.10, and Fabric API 0.136.1+1.21.8 with official Mojang mappings.
 
 ### Features
 - Brightness toggle keybind (B by default) to turn fullbright on or off while playing.
 - Increase and decrease keybinds (Up Arrow and Down Arrow by default) to adjust brightness between 10% and 100% in 10% steps.
-- Lightmap night-vision scaling in `LightTexture` using non-destructive SpongePowered Mixin `@Redirect` hooks with `require = 0`, completely avoiding potion particles, swirls, or HUD status icons.
-- If real Night Vision potion effect is active, respects the higher value seamlessly.
-- Zero `options.txt` tampering: does not touch or overwrite vanilla `options.gamma`.
-- Dynamic color feedback on on-screen actionbar messages and slider labels, changing from red at low brightness to yellow at mid levels and green at maximum.
-- Colored feedback toggle in settings for players who prefer uncolored text.
-- In-game settings screen with a toggle button, brightness slider, and colored messages switch.
-- Mod Menu 11.0.2 integration for Minecraft 1.21.1 as an optional dependency.
-- JSON configuration file (`.minecraft/config/shhh-brightness-toggle.json`) that saves settings and recovers automatically if corrupted.
-- Client-side only design with zero server network traffic.
+- Lightmap night-vision scaling in `LightTexture` using non-destructive SpongePowered Mixin `@Redirect` hooks with `require = 0`.
+- Zero fake Night Vision potion particles, swirls, or HUD icons.
+- Zero `options.txt` tampering.
+- Dynamic color feedback on on-screen actionbar messages and slider labels.
+- Mod Menu 15.0.2 integration as an optional dependency.
+- JSON configuration persistence at `.minecraft/config/shhh-brightness-toggle.json`.
+- Client-side only design.
