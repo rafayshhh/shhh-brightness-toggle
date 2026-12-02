@@ -1,9 +1,13 @@
 package com.rafayshhh.brightness.client.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.rafayshhh.brightness.client.ShhhBrightnessToggleClient;
 import com.rafayshhh.brightness.client.config.ShhhBrightnessConfig;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -15,13 +19,6 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(LightTexture.class)
 public class LightTextureMixin {
 
-	/**
-	 * Vanilla LightTexture gates getNightVisionScale behind player.hasEffect(MobEffects.NIGHT_VISION).
-	 * If the player does not have a real potion effect, getNightVisionScale is skipped and the night
-	 * vision factor defaults to 0.0f.
-	 *
-	 * When the mod is enabled, we report true so vanilla enters the night-vision branch.
-	 */
 	@ModifyExpressionValue(
 		method = "updateLightTexture",
 		at = @At(
@@ -37,12 +34,7 @@ public class LightTextureMixin {
 		return original;
 	}
 
-	/**
-	 * Intercepts GameRenderer.getNightVisionScale to supply our custom brightness level (10% to 100%).
-	 * If the player actually has a real Night Vision effect, the higher of the two values is used.
-	 * When the mod is disabled, vanilla's value is returned untouched.
-	 */
-	@ModifyExpressionValue(
+	@WrapOperation(
 		method = "updateLightTexture",
 		at = @At(
 			value = "INVOKE",
@@ -50,8 +42,12 @@ public class LightTextureMixin {
 		),
 		require = 0
 	)
-	private float shhh_modifyNightVisionScale(float vanillaValue) {
+	private float shhh_modifyNightVisionScale(LivingEntity entity, float partialTicks, Operation<Float> original) {
 		ShhhBrightnessToggleClient.isMixinActive = true;
+		float vanillaValue = 0.0f;
+		if (entity.hasEffect(MobEffects.NIGHT_VISION)) {
+			vanillaValue = original.call(entity, partialTicks);
+		}
 		if (!ShhhBrightnessConfig.get().enabled) {
 			return vanillaValue;
 		}
