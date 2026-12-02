@@ -1,9 +1,13 @@
 package com.rafayshhh.brightness.client.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.rafayshhh.brightness.client.ShhhBrightnessToggleClient;
 import com.rafayshhh.brightness.client.config.ShhhBrightnessConfig;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -29,7 +33,7 @@ public class LightTextureMixin {
 		return original;
 	}
 
-	@ModifyExpressionValue(
+	@WrapOperation(
 		method = "updateLightTexture",
 		at = @At(
 			value = "INVOKE",
@@ -37,8 +41,12 @@ public class LightTextureMixin {
 		),
 		require = 0
 	)
-	private float shhh_modifyNightVisionScale(float vanillaValue) {
+	private float shhh_modifyNightVisionScale(LivingEntity entity, float partialTicks, Operation<Float> original) {
 		ShhhBrightnessToggleClient.isMixinActive = true;
+		float vanillaValue = 0.0f;
+		if (entity.hasEffect(MobEffects.NIGHT_VISION)) {
+			vanillaValue = original.call(entity, partialTicks);
+		}
 		if (!ShhhBrightnessConfig.get().enabled) {
 			return vanillaValue;
 		}
