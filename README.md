@@ -4,9 +4,9 @@
 
 # Shhh Brightness Toggle
 
-**A simple client-side brightness and fullbright mod for Minecraft 26.3 on Fabric.**
+**A simple client-side brightness and fullbright mod for Minecraft 26.4 on Fabric.**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.4-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
 [![Fabric](https://img.shields.io/badge/Loader-Fabric-lightgrey?style=flat-square&logo=fabric)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-25-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
 [![CurseForge](https://img.shields.io/badge/CurseForge-Shhh%20Brightness%20Toggle-f16436?style=flat-square&logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)
@@ -25,6 +25,7 @@
 
 | Minecraft Version | Mod Loader | Status | Branch |
 | :--- | :--- | :--- | :--- |
+| 26.4 | Fabric | Released | [`mc/26.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.4) |
 | 26.3 | Fabric | Released | [`main`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/main) |
 | 26.3 | NeoForge | Released | [`mc/26.3-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.3-neoforge) |
 | 26.2 | Fabric | Released | [`mc/26.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.2) |
@@ -120,16 +121,16 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ## Requirements and Installation
 
 ### Requirements
-- **Minecraft**: 26.3
+- **Minecraft**: 26.4
 - **Fabric Loader**: 0.20.1 or newer
-- **Fabric API**: 0.166.2+26.3
+- **Fabric API**: 0.169.3+26.4
 - **Java**: 25 (bundled with modern Minecraft launchers)
 - **Mod Menu**: (Optional) For the in-game settings screen
 
 ### How to Install
-1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 26.3.
+1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 26.4.
 2. Download **[Fabric API](https://modrinth.com/mod/fabric-api)** and drop the `.jar` file into your `.minecraft/mods` folder.
-3. Download `shhh-brightness-toggle-1.0.0+mc26.3.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
+3. Download `shhh-brightness-toggle-1.0.0+mc26.4.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
 4. (Optional) Put **[Mod Menu](https://modrinth.com/mod/modmenu)** into `.minecraft/mods` if you want to open the config screen in-game.
 
 ---
@@ -182,7 +183,7 @@ export JAVA_HOME=/path/to/your/jdk-25
 ```
 
 The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc26.3.jar`
+`build/libs/shhh-brightness-toggle-1.0.0+mc26.4.jar`
 
 ---
 

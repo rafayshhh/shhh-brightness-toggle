@@ -6,6 +6,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -34,7 +35,8 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 			"key.shhh-brightness-toggle.toggle",
 			InputConstants.KEY_B,
 			CATEGORY
-		)
+		),
+		KeyMappingContext.IN_GAME
 	);
 
 	// Keybind 2: Increase Brightness Level (Default: Up Arrow)
@@ -43,7 +45,8 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 			"key.shhh-brightness-toggle.increase",
 			InputConstants.KEY_UP,
 			CATEGORY
-		)
+		),
+		KeyMappingContext.IN_GAME
 	);
 
 	// Keybind 3: Decrease Brightness Level (Default: Down Arrow)
@@ -52,7 +55,8 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 			"key.shhh-brightness-toggle.decrease",
 			InputConstants.KEY_DOWN,
 			CATEGORY
-		)
+		),
+		KeyMappingContext.IN_GAME
 	);
 
 	// Tracks original vanilla gamma so player's preference is always preserved
