@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1+mc1.21.10] - 2026-12-13
+
+### Fixed
+- Fixed a crash when entering a world with fullbright enabled and no active Night Vision effect.
+
 ## [1.0.0+mc1.21.10] - 2026-11-29
 
 ### Ported

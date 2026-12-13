@@ -97,7 +97,7 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ### How to Install
 1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 1.21.10.
 2. Download **[Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)** for 1.21.10 and drop the `.jar` file into your `.minecraft/mods` folder.
-3. Download `shhh-brightness-toggle-1.0.0+mc1.21.10.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
+3. Download `shhh-brightness-toggle-1.0.1+mc1.21.10.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
 4. (Optional) Put **[Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu)** into `.minecraft/mods` if you want to open the config screen in-game.
 
 ---
@@ -123,7 +123,7 @@ Your settings are saved in `.minecraft/config/shhh-brightness-toggle.json`:
 ## Compatibility and Server Rules
 
 - **Shader Packs (Iris / OptiFine)**: Fullbright does not work while an external shader pack is active. Shaders replace the vanilla lightmap pipeline with custom GLSL lighting passes. When shader packs are disabled, fullbright works normally.
-- **Sodium**: Sodium replaces vanilla's lightmap generation with its own optimized pipeline. Shhh Brightness Toggle uses non-destructive SpongePowered Mixin `@Redirect` hooks with `require = 0`, ensuring it will never crash if Sodium or another custom renderer is installed; however, fullbright does not take effect when Sodium's custom lighting pipeline takes over.
+- **Sodium**: Shhh Brightness Toggle uses MixinExtras `@WrapOperation` hooks in the vanilla lightmap. Fullbright may have no effect if a custom renderer replaces that pipeline.
 - **Server Rules**: Some multiplayer servers consider fullbright an unfair advantage. Always check server rules before using this mod online. Use at your own risk.
 
 ---
@@ -143,7 +143,7 @@ gradlew.bat build
 ```
 
 The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc1.21.10.jar`
+`build/libs/shhh-brightness-toggle-1.0.1+mc1.21.10.jar`
 
 ---
 
