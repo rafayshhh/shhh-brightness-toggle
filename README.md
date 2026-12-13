@@ -32,7 +32,7 @@
 | 26.1.1 | Fabric | Released | [`mc/26.1.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.1.1) |
 | 26.1 | Fabric | Released | [`mc/26.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.1) |
 | 1.21.11 | Fabric | Released | [`mc/1.21.11`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.11) |
-| 1.21.10 | Fabric | Released | [`mc/1.21.10`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.10) |
+| 1.21.10 | Fabric | [1.0.1](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.1%2Bmc1.21.10) | [`mc/1.21.10`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.10) |
 | 1.21.8 | Fabric | Released | [`mc/1.21.8`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.8) |
 | 1.21.5 | Fabric | Released | [`mc/1.21.5`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.5) |
 | 1.21.4 | Fabric | Released | [`mc/1.21.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.4) |
