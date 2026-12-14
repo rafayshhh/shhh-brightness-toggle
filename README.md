@@ -25,6 +25,8 @@
 
 | Minecraft Version | Mod Loader | Status | Branch |
 | :--- | :--- | :--- | :--- |
+| 26.4 | Fabric | [1.0.0](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc26.4) | [`mc/26.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.4) |
+| 26.4 | NeoForge (beta) | [1.0.0](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc26.4-neoforge) | [`mc/26.4-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.4-neoforge) |
 | 26.3 | Fabric | Released | [`main`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/main) |
 | 26.3 | NeoForge | Released | [`mc/26.3-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.3-neoforge) |
 | 26.2 | Fabric | Released | [`mc/26.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.2) |
