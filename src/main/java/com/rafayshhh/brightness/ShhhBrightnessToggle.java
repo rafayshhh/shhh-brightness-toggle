@@ -31,6 +31,6 @@ public class ShhhBrightnessToggle {
 
     private void clientSetup(FMLClientSetupEvent event) {
         ShhhBrightnessConfig.load();
-        LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 26.3 (NeoForge).");
+        LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 26.1.2 (NeoForge).");
     }
 }

@@ -5,11 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0+mc26.3-neoforge] - 2026-11-29
+## [1.0.0+mc26.1.2-neoforge] - 2026-12-14
 
 ### Ported
-- Initial release of Shhh Brightness Toggle for Minecraft 26.3 on NeoForge.
-- Built with official NeoForged ModDevGradle (`2.0.149`), NeoForge `26.3.0.118`, and Java 25 bytecode.
+- Initial release of Shhh Brightness Toggle for Minecraft 26.1.2 on NeoForge.
+- Built with official NeoForged ModDevGradle (`2.0.149`), NeoForge `26.1.2.130`, and Java 25 bytecode.
 - Integrated `LightmapRenderStateExtractorMixin` for shader-native lightmap illumination without fake Night Vision effects.
 - Registered custom `KeyMapping.Category` via `RegisterKeyMappingsEvent#registerCategory`, native `IConfigScreenFactory`, and client `/shhh` commands.
 
