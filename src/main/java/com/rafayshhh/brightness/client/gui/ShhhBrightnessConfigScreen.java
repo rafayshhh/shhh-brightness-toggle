@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 /**
- * In-game configuration screen for Shhh Brightness Toggle (Minecraft 26.3 NeoForge).
+ * In-game configuration screen for Shhh Brightness Toggle (Minecraft 26.4 NeoForge).
  * Accessible via NeoForge Mods list ("Config" button) or /shhh command.
  */
 public class ShhhBrightnessConfigScreen extends Screen {

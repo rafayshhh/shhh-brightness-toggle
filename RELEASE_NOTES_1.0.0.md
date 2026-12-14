@@ -1,6 +1,6 @@
-# Shhh Brightness Toggle 1.0.0 (Minecraft 26.3 NeoForge) Release Notes
+# Shhh Brightness Toggle 1.0.0 (Minecraft 26.4 NeoForge) Release Notes
 
-Initial release of Shhh Brightness Toggle for Minecraft 26.3 on NeoForge.
+Initial release of Shhh Brightness Toggle for Minecraft 26.4 on NeoForge.
 
 ## Features
 - Fullbright Toggle: Press B (default) to turn brightness on and off while playing.
@@ -13,8 +13,11 @@ Initial release of Shhh Brightness Toggle for Minecraft 26.3 on NeoForge.
 - Client-Side Only: Standalone mod with no server installation or external dependencies.
 
 ## Requirements
-- Minecraft: 26.3
-- NeoForge: 26.3.0 or newer (compiled against 26.3.0.118)
+
+This port was tested with a beta build of NeoForge. Minecraft displays a beta warning at startup.
+
+- Minecraft: 26.4
+- NeoForge: 26.4.0.31-beta (beta loader, tested)
 - Java: 25 or newer
 
 ## Server Rules Warning

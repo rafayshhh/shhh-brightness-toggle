@@ -8,8 +8,8 @@ Thank you for your interest in improving Shhh Brightness Toggle.
 - Pull Requests: Bug fixes and improvements are welcome.
 
 ## Development Guidelines
-1. Target: Minecraft 26.3, Java 25, Fabric Loader 0.20+.
-2. Client-Side Only: All code belongs in the client source set (`src/client/java`). Never send network packets to servers or require server-side code.
+1. Target: Minecraft 26.4, Java 25, NeoForge 26.4.0.31-beta.
+2. Client-Side Only: All code belongs in the NeoForge source set (`src/main/java`). Never send network packets to servers or require server-side code.
 3. Compatibility: Keep mixin injections minimal and non-destructive. Do not break compatibility with mods like Sodium or Iris.
 4. Clean Code: Keep the codebase readable, well-commented, and lightweight.
 
