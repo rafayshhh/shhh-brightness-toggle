@@ -45,6 +45,7 @@
 | 1.20.1 | Fabric | Released | [`mc/1.20.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.1) |
 | 1.20.1 | Forge | Released | [`mc/1.20.1-forge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.1-forge) |
 | 1.19.4 | Fabric | Released | [`mc/1.19.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.19.4) |
+| 1.19.4 | Forge | [1.0.0](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc1.19.4-forge) | [`mc/1.19.4-forge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.19.4-forge) |
 | 1.19.2 | Fabric | Released | [`mc/1.19.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.19.2) |
 | 1.19.2 | Forge | Released | [`mc/1.19.2-forge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.19.2-forge) |
 | 1.18.2 | Fabric | Released | [`mc/1.18.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.18.2) |
