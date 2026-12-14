@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Mixin injecting into Minecraft's LightmapRenderStateExtractor.
  * Applies brightness ambient illumination to the lightmap state without applying
- * any potion effects or status particles to the player on NeoForge 26.3.
+ * any potion effects or status particles to the player on NeoForge 26.2.
  */
 @Mixin(LightmapRenderStateExtractor.class)
 public class LightmapRenderStateExtractorMixin {

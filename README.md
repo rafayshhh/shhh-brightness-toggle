@@ -4,9 +4,9 @@
 
 # Shhh Brightness Toggle
 
-**A simple client-side brightness and fullbright mod for Minecraft 26.3 on NeoForge.**
+**A simple client-side brightness and fullbright mod for Minecraft 26.2 on NeoForge.**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.2-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
 [![NeoForge](https://img.shields.io/badge/Loader-NeoForge-d97724?style=flat-square)](https://neoforged.net/)
 [![Java](https://img.shields.io/badge/Java-25-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
 [![CurseForge](https://img.shields.io/badge/CurseForge-Shhh%20Brightness%20Toggle-f16436?style=flat-square&logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)
@@ -25,7 +25,7 @@
 
 | Minecraft Version | Mod Loader | Status |
 | :--- | :--- | :--- |
-| 26.3 | NeoForge | Released |
+| 26.2 | NeoForge | Released |
 
 ---
 
@@ -64,14 +64,14 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ## Requirements and Installation
 
 ### Requirements
-- **Minecraft**: 26.3
-- **NeoForge**: 26.3.0 or newer (compiled against 26.3.0.118)
+- **Minecraft**: 26.2
+- **NeoForge**: 26.2.0.95 (tested)
 - **Java**: 25 or newer
 
 ### How to Install
-1. Make sure you have **NeoForge for Minecraft 26.3** installed.
-2. Download `shhh-brightness-toggle-1.0.0+mc26.3-neoforge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and drop it into your `.minecraft/mods` folder.
-3. Launch Minecraft with the NeoForge 26.3 profile.
+1. Make sure you have **NeoForge for Minecraft 26.2** installed.
+2. Download `shhh-brightness-toggle-1.0.0+mc26.2-neoforge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** and drop it into your `.minecraft/mods` folder.
+3. Launch Minecraft with the NeoForge 26.2 profile.
 
 ---
 
@@ -84,7 +84,7 @@ gradlew.bat build
 ```
 
 The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc26.3-neoforge.jar`
+`build/libs/shhh-brightness-toggle-1.0.0+mc26.2-neoforge.jar`
 
 ---
 
