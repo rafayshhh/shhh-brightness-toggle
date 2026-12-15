@@ -10,6 +10,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -21,7 +22,9 @@ import org.slf4j.LoggerFactory;
 public class ShhhBrightnessToggleClient {
     public static final String MOD_ID = "shhh_brightness_toggle";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-    public static final String CATEGORY = "key.category.shhh-brightness-toggle.main";
+    public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(
+        ResourceLocation.fromNamespaceAndPath("shhh-brightness-toggle", "main")
+    );
 
     public static final KeyMapping TOGGLE_KEY = new KeyMapping(
         "key.shhh-brightness-toggle.toggle",
@@ -58,6 +61,7 @@ public class ShhhBrightnessToggleClient {
     }
 
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
+        event.registerCategory(CATEGORY);
         event.register(TOGGLE_KEY);
         event.register(INCREASE_KEY);
         event.register(DECREASE_KEY);
