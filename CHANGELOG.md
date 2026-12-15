@@ -5,12 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0+mc1.21.1-neoforge] - 2026-11-29
+## [1.0.0+mc1.20.6-neoforge] - 2026-12-15
 
 ### Ported
-- Initial release of Shhh Brightness Toggle for Minecraft 1.21.1 on NeoForge.
-- Built with official NeoForged ModDevGradle (`2.0.149`), NeoForge `21.1.268`, and Java 21 bytecode.
-- Adapted `LightTextureMixin` for NeoForge 1.21.1 (`Holder<MobEffect>` registry architecture).
+- Initial release of Shhh Brightness Toggle for Minecraft 1.20.6 on NeoForge.
+- Built with official NeoForged ModDevGradle (`2.0.149`), NeoForge `20.6.144`, and Java 21 bytecode.
+- Adapted `LightTextureMixin` for NeoForge 1.20.6 (`Holder<MobEffect>` registry architecture).
 - Integrated native NeoForge `IConfigScreenFactory` extension point and client `/shhh` commands.
 
 ### Features

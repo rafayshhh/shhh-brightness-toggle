@@ -11,7 +11,7 @@ displayURL="https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle"
 logoFile="assets/shhh-brightness-toggle/icon.png"
 authors="RafayShhh"
 description='''
-A simple client-side brightness and fullbright mod for Minecraft 1.21.1 on NeoForge.
+A simple client-side brightness and fullbright mod for Minecraft 1.20.6 on NeoForge.
 Lets you toggle fullbright with a keybind, step the brightness level up and down, and adjust settings in-game.
 '''
 
