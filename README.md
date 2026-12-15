@@ -4,9 +4,9 @@
 
 # Shhh Brightness Toggle
 
-**A simple client-side brightness and fullbright mod for Minecraft 1.20.1 on Minecraft Forge.**
+**A simple client-side brightness and fullbright mod for Minecraft 1.20.4 on Minecraft Forge.**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.4-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
 [![Forge](https://img.shields.io/badge/Loader-Forge-orange?style=flat-square)](https://files.minecraftforge.net/)
 [![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
@@ -24,7 +24,7 @@
 
 | Minecraft Version | Mod Loader | Status |
 | :--- | :--- | :--- |
-| 1.20.1 | Forge | Released |
+| 1.20.4 | Forge | Released |
 
 ---
 
@@ -63,27 +63,27 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ## Requirements and Installation
 
 ### Requirements
-- **Minecraft**: 1.20.1
-- **Minecraft Forge**: 47.1.0 or newer (tested on 47.3.0)
+- **Minecraft**: 1.20.4
+- **Minecraft Forge**: 49.x (tested on 49.2.13)
 - **Java**: 17 or newer
 
 ### How to Install
-1. Make sure you have **Minecraft Forge 1.20.1** installed.
-2. Download `shhh-brightness-toggle-1.0.0+mc1.20.1-forge.jar` and drop it into your `.minecraft/mods` folder.
-3. Launch Minecraft with the Forge 1.20.1 profile.
+1. Make sure you have **Minecraft Forge 1.20.4** installed.
+2. Download `shhh-brightness-toggle-1.0.0+mc1.20.4-forge.jar` and drop it into your `.minecraft/mods` folder.
+3. Launch Minecraft with the Forge 1.20.4 profile.
 
 ---
 
 ## Building from Source
 
-To build from source using JDK 17+:
+To build from source using JDK 25 with a Java 17 toolchain:
 
 ```cmd
 gradlew.bat build
 ```
 
 The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc1.20.1-forge.jar`
+`build/libs/shhh-brightness-toggle-1.0.0+mc1.20.4-forge.jar`
 
 ---
 
