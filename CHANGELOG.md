@@ -5,11 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0+mc1.20.1-forge] - 2026-11-26
+## [1.0.0+mc1.21.1-forge] - 2026-12-15
 
 ### Ported
-- Initial release of Shhh Brightness Toggle for Minecraft 1.20.1 on Minecraft Forge.
-- Compiled against Java 17 bytecode, Minecraft Forge 47.3.0, and Mojang official mappings (`mojmap`) via Unimined.
+- Initial release of Shhh Brightness Toggle for Minecraft 1.21.1 on Minecraft Forge.
+- Compiled against Java 21 bytecode, Minecraft Forge 52.1.20, and Mojang official mappings (`mojmap`) via Unimined.
 - Non-destructive lightmap manipulation via Mixin on `LightTexture.updateLightTexture`.
 
 ### Features

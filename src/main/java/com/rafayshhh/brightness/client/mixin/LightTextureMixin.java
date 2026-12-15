@@ -5,6 +5,7 @@ import com.rafayshhh.brightness.client.config.ShhhBrightnessConfig;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -32,11 +33,11 @@ public class LightTextureMixin {
 		method = "updateLightTexture",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/player/LocalPlayer;hasEffect(Lnet/minecraft/world/effect/MobEffect;)Z"
+			target = "Lnet/minecraft/client/player/LocalPlayer;hasEffect(Lnet/minecraft/core/Holder;)Z"
 		),
 		require = 0
 	)
-	private boolean shhh_fakeNightVisionEffect(LocalPlayer player, MobEffect effect) {
+	private boolean shhh_fakeNightVisionEffect(LocalPlayer player, Holder<MobEffect> effect) {
 		if (effect == MobEffects.NIGHT_VISION && ShhhBrightnessConfig.get().enabled) {
 			return true;
 		}

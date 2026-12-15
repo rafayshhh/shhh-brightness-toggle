@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.rafayshhh.brightness'
-version = '1.0.0+mc1.20.1-forge'
+version = '1.0.0+mc1.21.1-forge'
 base.archivesName = 'shhh-brightness-toggle'
 
 repositories {
@@ -44,20 +44,20 @@ repositories.configureEach { repo ->
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release = 17
+    options.release = 21
     options.encoding = 'UTF-8'
 }
 
 unimined.minecraft {
-    version '1.20.1'
+    version '1.21.1'
 
     minecraftForge {
-        loader '47.3.0'
+        loader '52.1.20'
         mixinConfig 'shhh-brightness-toggle.mixins.json'
     }
 
@@ -88,5 +88,36 @@ jar {
             'Implementation-Vendor': 'RafayShhh',
             'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
+    }
+}
+
+// Forge 52 needs separate module identities for Minecraft and Forge.
+// Give the development resources a neutral manifest without changing the cached JAR.
+def clientResources = tasks.register('clientResources', Jar) {
+    archiveFileName = "client-extra-${minecraft_version}.jar"
+    destinationDirectory = layout.buildDirectory.dir('forgeDev')
+    from {
+        zipTree(tasks.runClient.classpath.filter { it.name == "client-extra-${minecraft_version}.jar" }.singleFile)
+    }
+}
+
+// Launch Forge directly with one mod directory so Java 21's zipfs is visible.
+def clientMod = tasks.register('clientMod', Sync) {
+    from sourceSets.main.output
+    into layout.buildDirectory.dir('forgeDev/mod')
+}
+
+tasks.withType(JavaExec).matching { it.name == 'runClient' }.configureEach {
+    dependsOn clientResources, clientMod
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    doFirst {
+        def resources = clientResources.get().archiveFile.get().asFile
+        def mod = clientMod.get().destinationDir
+        def deps = (classpath.files - sourceSets.main.output.files).findAll {
+            !it.name.startsWith('union-relauncher-')
+        }
+        classpath = files(deps.collect { it.name == resources.name ? resources : it }, mod)
+        environment 'MOD_CLASSES', "${mod_id}%%${mod.absolutePath}"
+        mainClass.set('net.minecraftforge.bootstrap.ForgeBootstrap')
     }
 }
