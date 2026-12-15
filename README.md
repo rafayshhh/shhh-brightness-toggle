@@ -20,6 +20,12 @@
 
 ---
 
+## Getting started
+
+This branch targets **Minecraft 26.1.2 with Fabric**. Install the matching Fabric API alongside the mod. Remove older copies of the mod from the same instance before launching.
+
+[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+
 ## Supported Versions
 
 | Minecraft Version | Mod Loader | Status |
@@ -134,22 +140,14 @@ This mod hooks into Minecraft's internal lightmap extractor (`LightmapRenderStat
 
 ## Building from Source
 
-If you want to build the mod from source, use JDK 25. Set `JAVA_HOME` to your JDK 25 folder, then run `gradlew build` (Windows: `gradlew.bat build`).
+Build from the root of `mc/26.1.2`. The [build workflow](.github/workflows/build.yml) uses JDK 25. The [Gradle build](build.gradle) targets Java 25 for the mod.
 
-**Windows (Command Prompt):**
-```cmd
-set "JAVA_HOME=C:\Path\To\Your\JDK-25"
-gradlew.bat build
-```
+| Environment | Command |
+| --- | --- |
+| Windows PowerShell | `.\gradlew.bat build` |
+| macOS or Linux | `./gradlew build` |
 
-**Linux / macOS:**
-```bash
-export JAVA_HOME=/path/to/your/jdk-25
-./gradlew build
-```
-
-The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc26.1.2.jar`
+Find the compiled mod in `build/libs/`. Choose the runtime JAR for Minecraft 26.1.2 and Fabric. Leave any sources or development JARs out of the game’s `mods/` directory.
 
 ---
 
