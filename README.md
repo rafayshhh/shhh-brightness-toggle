@@ -46,6 +46,7 @@
 | 1.21.4 | Fabric | Released | [`mc/1.21.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.4) |
 | 1.21.4 | NeoForge | [1.0.0](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc1.21.4-neoforge) | [`mc/1.21.4-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.4-neoforge) |
 | 1.21.1 | Fabric | Released | [`mc/1.21.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.1) |
+| 1.20.6 | NeoForge | [1.0.0](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc1.20.6-neoforge) | [`mc/1.20.6-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.6-neoforge) |
 | 1.21.1 | NeoForge | Released | [`mc/1.21.1-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.1-neoforge) |
 | 1.21 | Fabric | Released | [`mc/1.21.0`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.0) |
 | 1.20.6 | Fabric | Released | [`mc/1.20.6`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.6) |
