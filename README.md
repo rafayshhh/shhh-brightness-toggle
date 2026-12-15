@@ -21,6 +21,12 @@
 
 ---
 
+## Getting started
+
+This branch targets **Minecraft 26.4 with NeoForge**. Use the NeoForge build for this exact game version. Remove older copies of the mod from the same instance before launching.
+
+[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+
 ## Supported Versions
 
 | Minecraft Version | Mod Loader | Status |
@@ -80,14 +86,14 @@ This port was tested with a beta build of NeoForge. Minecraft displays a beta wa
 
 ## Building from Source
 
-To build from source using JDK 25+:
+Build from the root of `mc/26.4-neoforge`. The [build workflow](.github/workflows/build.yml) uses JDK 25. The [Gradle build](build.gradle) targets Java 25 for the mod.
 
-```cmd
-gradlew.bat build
-```
+| Environment | Command |
+| --- | --- |
+| Windows PowerShell | `.\gradlew.bat build` |
+| macOS or Linux | `./gradlew build` |
 
-The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc26.4-neoforge.jar`
+Find the compiled mod in `build/libs/`. Choose the runtime JAR for Minecraft 26.4 and NeoForge. Leave any sources or development JARs out of the game’s `mods/` directory.
 
 ---
 
