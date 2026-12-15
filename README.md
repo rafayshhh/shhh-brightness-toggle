@@ -20,6 +20,12 @@
 
 ---
 
+## Getting started
+
+This branch targets **Minecraft 1.21.1 with Forge**. Use the Forge build for this exact game version. Remove older copies of the mod from the same instance before launching.
+
+[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+
 ## Supported Versions
 
 | Minecraft Version | Mod Loader | Status |
@@ -76,14 +82,14 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 
 ## Building from Source
 
-To build from source using JDK 25 with a Java 21 toolchain:
+Build from the root of `mc/1.21.1-forge`. The [build workflow](.github/workflows/build.yml) uses JDKs 21 and 25. The [Gradle build](build.gradle) targets Java 21 for the mod.
 
-```cmd
-gradlew.bat build
-```
+| Environment | Command |
+| --- | --- |
+| Windows PowerShell | `.\gradlew.bat build` |
+| macOS or Linux | `./gradlew build` |
 
-The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc1.21.1-forge.jar`
+Find the compiled mod in `build/libs/`. Choose the runtime JAR for Minecraft 1.21.1 and Forge. Leave any sources or development JARs out of the game’s `mods/` directory.
 
 ---
 
