@@ -20,6 +20,12 @@
 
 ---
 
+## Getting started
+
+This branch targets **Minecraft 1.21 with Fabric**. Install the matching Fabric API alongside the mod. Remove older copies of the mod from the same instance before launching.
+
+[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+
 ## Supported Versions
 
 | Minecraft Version | Mod Loader | Status |
@@ -129,20 +135,14 @@ Your settings are saved in `.minecraft/config/shhh-brightness-toggle.json`:
 
 ## Building from Source
 
-If you want to build the mod from source, use JDK 21 (or newer with Java 21 release target).
+Build from the root of `mc/1.21.0`. The [build workflow](.github/workflows/build.yml) uses JDK 25. The [Gradle build](build.gradle) targets Java 21 for the mod.
 
-**Windows (Command Prompt):**
-```cmd
-gradlew.bat build
-```
+| Environment | Command |
+| --- | --- |
+| Windows PowerShell | `.\gradlew.bat build` |
+| macOS or Linux | `./gradlew build` |
 
-**Linux / macOS:**
-```bash
-./gradlew build
-```
-
-The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc1.21.0.jar`
+Find the compiled mod in `build/libs/`. Choose the runtime JAR for Minecraft 1.21 and Fabric. Leave any sources or development JARs out of the game’s `mods/` directory.
 
 ---
 
