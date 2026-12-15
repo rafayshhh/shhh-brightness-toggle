@@ -4,11 +4,11 @@
 
 # Shhh Brightness Toggle
 
-**A simple client-side brightness and fullbright mod for Minecraft 1.18.2 on Fabric.**
+**A simple client-side brightness and fullbright mod for Minecraft 1.16.5 on Fabric.**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.18.2-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.16.5-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
 [![Fabric](https://img.shields.io/badge/Loader-Fabric-lightgrey?style=flat-square&logo=fabric)](https://fabricmc.net/)
-[![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
+[![Java](https://img.shields.io/badge/Java-8-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github)](https://github.com/rafayshhh/shhh-brightness-toggle)
 
@@ -20,11 +20,17 @@
 
 ---
 
+## Getting started
+
+This branch targets **Minecraft 1.16.5 with Fabric**. Install the matching Fabric API alongside the mod. Remove older copies of the mod from the same instance before launching.
+
+[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+
 ## Supported Versions
 
 | Minecraft Version | Mod Loader | Status |
 | :--- | :--- | :--- |
-| 1.18.2 | Fabric | Released |
+| 1.16.5 | Fabric | Released |
 
 ---
 
@@ -87,16 +93,16 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ## Requirements and Installation
 
 ### Requirements
-- **Minecraft**: 1.18.2
+- **Minecraft**: 1.16.5
 - **Fabric Loader**: 0.14.21 or newer
-- **Fabric API**: 0.76.0+1.18.2
-- **Java**: 17 (bundled with Minecraft 1.18.2 launchers)
-- **Mod Menu**: (Optional) For the in-game settings screen (version 3.2.5 for 1.18.2)
+- **Fabric API**: 0.42.0+1.16
+- **Java**: 8 or newer
+- **Mod Menu**: (Optional) For the in-game settings screen (version 1.16.23 for 1.16.5)
 
 ### How to Install
-1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 1.18.2.
-2. Download **[Fabric API](https://modrinth.com/mod/fabric-api)** for 1.18.2 and drop the `.jar` file into your `.minecraft/mods` folder.
-3. Download `shhh-brightness-toggle-1.0.0+mc1.18.2.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)**, **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)**, or **[Modrinth](https://modrinth.com/mod/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
+1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 1.16.5.
+2. Download **[Fabric API](https://modrinth.com/mod/fabric-api)** for 1.16.5 and drop the `.jar` file into your `.minecraft/mods` folder.
+3. Download `shhh-brightness-toggle-1.0.0+mc1.16.5.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)**, **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)**, or **[Modrinth](https://modrinth.com/mod/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
 4. (Optional) Put **[Mod Menu](https://modrinth.com/mod/modmenu)** into `.minecraft/mods` if you want to open the config screen in-game.
 
 ---
@@ -129,20 +135,14 @@ Your settings are saved in `.minecraft/config/shhh-brightness-toggle.json`:
 
 ## Building from Source
 
-If you want to build the mod from source, use JDK 17 (or newer with Java 17 release target).
+Build from the root of `mc/1.16.5`. The [build workflow](.github/workflows/build.yml) uses JDK 25. The [Gradle build](build.gradle) targets Java 8 for the mod.
 
-**Windows (Command Prompt):**
-```cmd
-gradlew.bat build
-```
+| Environment | Command |
+| --- | --- |
+| Windows PowerShell | `.\gradlew.bat build` |
+| macOS or Linux | `./gradlew build` |
 
-**Linux / macOS:**
-```bash
-./gradlew build
-```
-
-The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc1.18.2.jar`
+Find the compiled mod in `build/libs/`. Choose the runtime JAR for Minecraft 1.16.5 and Fabric. Leave any sources or development JARs out of the game’s `mods/` directory.
 
 ---
 
