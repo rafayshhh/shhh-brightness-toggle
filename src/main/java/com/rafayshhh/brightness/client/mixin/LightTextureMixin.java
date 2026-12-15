@@ -5,7 +5,6 @@ import com.rafayshhh.brightness.client.config.ShhhBrightnessConfig;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 /**
  * Mixin into LightTexture.updateLightTexture to scale the lightmap night-vision factor
  * cleanly without potion icons, particle effects, or modifying game options.
- * Adapted for Minecraft 1.20.6 on NeoForge (Holder<MobEffect> registry architecture).
+ * Adapted for Minecraft 1.20.4 on NeoForge (MobEffect registry architecture).
  */
 @Mixin(LightTexture.class)
 public class LightTextureMixin {
@@ -25,11 +24,11 @@ public class LightTextureMixin {
         method = "updateLightTexture",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/player/LocalPlayer;hasEffect(Lnet/minecraft/core/Holder;)Z"
+            target = "Lnet/minecraft/client/player/LocalPlayer;hasEffect(Lnet/minecraft/world/effect/MobEffect;)Z"
         ),
         require = 0
     )
-    private boolean shhh_fakeNightVisionEffect(LocalPlayer player, Holder<MobEffect> effect) {
+    private boolean shhh_fakeNightVisionEffect(LocalPlayer player, MobEffect effect) {
         if (effect.equals(MobEffects.NIGHT_VISION) && ShhhBrightnessConfig.get().enabled) {
             return true;
         }

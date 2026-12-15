@@ -5,13 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0+mc1.20.6-neoforge] - 2026-12-15
+## [1.0.0+mc1.20.4-neoforge] - 2026-12-15
 
 ### Ported
-- Initial release of Shhh Brightness Toggle for Minecraft 1.20.6 on NeoForge.
-- Built with official NeoForged ModDevGradle (`2.0.149`), NeoForge `20.6.144`, and Java 21 bytecode.
-- Adapted `LightTextureMixin` for NeoForge 1.20.6 (`Holder<MobEffect>` registry architecture).
-- Integrated native NeoForge `IConfigScreenFactory` extension point and client `/shhh` commands.
+- Initial release of Shhh Brightness Toggle for Minecraft 1.20.4 on NeoForge.
+- Built with official NeoForged ModDevGradle (`2.0.149`), NeoForge `20.4.253`, and Java 17 bytecode.
+- Adapted `LightTextureMixin` for NeoForge 1.20.4 (`MobEffect` registry architecture).
+- Integrated native NeoForge `ConfigScreenHandler.ConfigScreenFactory` extension point and client `/shhh` commands.
 
 ### Features
 - Brightness toggle keybind (B by default) to turn fullbright on or off instantly.

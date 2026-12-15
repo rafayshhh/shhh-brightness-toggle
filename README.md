@@ -4,11 +4,11 @@
 
 # Shhh Brightness Toggle
 
-**A simple client-side brightness and fullbright mod for Minecraft 1.20.6 on NeoForge.**
+**A simple client-side brightness and fullbright mod for Minecraft 1.20.4 on NeoForge.**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.6-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20.4-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
 [![NeoForge](https://img.shields.io/badge/Loader-NeoForge-d97724?style=flat-square)](https://neoforged.net/)
-[![Java](https://img.shields.io/badge/Java-21-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
+[![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
 [![CurseForge](https://img.shields.io/badge/CurseForge-Shhh%20Brightness%20Toggle-f16436?style=flat-square&logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github)](https://github.com/rafayshhh/shhh-brightness-toggle)
@@ -25,7 +25,7 @@
 
 | Minecraft Version | Mod Loader | Status |
 | :--- | :--- | :--- |
-| 1.20.6 | NeoForge | Released |
+| 1.20.4 | NeoForge | Released |
 
 ---
 
@@ -64,27 +64,27 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ## Requirements and Installation
 
 ### Requirements
-- **Minecraft**: 1.20.6
-- **NeoForge**: 20.6.144 (tested)
-- **Java**: 21 or newer
+- **Minecraft**: 1.20.4
+- **NeoForge**: 20.4.253 (tested)
+- **Java**: 17 or newer
 
 ### How to Install
-1. Make sure you have **NeoForge for Minecraft 1.20.6** installed.
-2. Download `shhh-brightness-toggle-1.0.0+mc1.20.6-neoforge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** and drop it into your `.minecraft/mods` folder.
-3. Launch Minecraft with the NeoForge 1.20.6 profile.
+1. Make sure you have **NeoForge for Minecraft 1.20.4** installed.
+2. Download `shhh-brightness-toggle-1.0.0+mc1.20.4-neoforge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** and drop it into your `.minecraft/mods` folder.
+3. Launch Minecraft with the NeoForge 1.20.4 profile.
 
 ---
 
 ## Building from Source
 
-To build from source using JDK 25 with a Java 21 toolchain:
+To build from source using JDK 25 with JDK 17 and JDK 21 available to Gradle:
 
 ```cmd
 gradlew.bat build
 ```
 
 The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc1.20.6-neoforge.jar`
+`build/libs/shhh-brightness-toggle-1.0.0+mc1.20.4-neoforge.jar`
 
 ---
 

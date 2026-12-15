@@ -15,7 +15,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
 
 /**
- * In-game configuration screen for Shhh Brightness Toggle (Minecraft 1.20.6 NeoForge).
+ * In-game configuration screen for Shhh Brightness Toggle (Minecraft 1.20.4 NeoForge).
  * Accessible via Mod Menu or custom keybinds.
  */
 public class ShhhBrightnessConfigScreen extends Screen {
@@ -119,6 +119,7 @@ public class ShhhBrightnessConfigScreen extends Screen {
 
 	@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+		this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
 		super.render(guiGraphics, mouseX, mouseY, partialTick);
 	}
 

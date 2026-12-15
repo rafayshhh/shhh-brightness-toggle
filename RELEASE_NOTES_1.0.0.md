@@ -1,6 +1,6 @@
-# Shhh Brightness Toggle 1.0.0 (Minecraft 1.20.6 NeoForge) Release Notes
+# Shhh Brightness Toggle 1.0.0 (Minecraft 1.20.4 NeoForge) Release Notes
 
-Initial release of Shhh Brightness Toggle for Minecraft 1.20.6 on NeoForge.
+Initial release of Shhh Brightness Toggle for Minecraft 1.20.4 on NeoForge.
 
 ## Features
 - Fullbright Toggle: Press B (default) to turn brightness on and off while playing.
@@ -12,9 +12,9 @@ Initial release of Shhh Brightness Toggle for Minecraft 1.20.6 on NeoForge.
 - Client-Side Only: Standalone mod with no server installation or external library dependencies required.
 
 ## Requirements
-- Minecraft: 1.20.6
-- NeoForge: 20.6.144 (tested)
-- Java: 21 or newer
+- Minecraft: 1.20.4
+- NeoForge: 20.4.253 (tested)
+- Java: 17 or newer
 
 ## Server Rules Warning
 Some multiplayer servers do not allow fullbright or brightness adjustment mods. Check your server's rules before using this mod online. Use at your own risk.
