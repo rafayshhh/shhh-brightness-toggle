@@ -1,6 +1,6 @@
-# Shhh Brightness Toggle 1.0.0 (Minecraft 1.18.2) Release Notes
+# Shhh Brightness Toggle 1.0.0 (Minecraft 1.17.1) Release Notes
 
-Port of Shhh Brightness Toggle to Minecraft 1.18.2 on Fabric.
+Port of Shhh Brightness Toggle to Minecraft 1.17.1 on Fabric.
 
 ## Features
 - Fullbright Toggle: Press B (default) to turn brightness on and off while playing.
@@ -14,18 +14,18 @@ Port of Shhh Brightness Toggle to Minecraft 1.18.2 on Fabric.
 - Client-Side Only: The mod runs entirely on your client and does not need to be installed on servers.
 
 ## Requirements
-- Minecraft: 1.18.2
+- Minecraft: 1.17.1
 - Fabric Loader: 0.14.21 or newer
-- Fabric API: 0.76.0+1.18.2
-- Java: 17
-- Mod Menu: 3.2.5 (Optional, for opening the settings screen in-game)
+- Fabric API: 0.46.1+1.17
+- Java: 16
+- Mod Menu: 2.0.17 (Optional, for opening the settings screen in-game)
 
 ## Server Rules Warning
 Some multiplayer servers do not allow fullbright or brightness adjustment mods. Check your server's rules before using this mod online. Use at your own risk.
 
 ## Known Risks and Compatibility
 - Shader Packs (Iris / Canvas / OptiFine): Fullbright does not work while an external shader pack is active because shaders replace the vanilla lightmap pipeline with their own custom GLSL lighting passes. When shader packs are disabled, fullbright works normally.
-- Sodium: Sodium replaces vanilla's lightmap generation with its own optimized pipeline. Shhh Brightness Toggle uses non-destructive SpongePowered Mixin `@Redirect` hooks with `require = 0`, ensuring it will never crash if Sodium or another custom renderer is installed; however, vanilla lightmap injection is bypassed when Sodium's custom lighting pipeline takes over.
+- Custom renderers such as Sodium may replace the vanilla lightmap. Compatibility has not been verified.
 
 ## Support and Feedback
 - Report bugs or request features: https://github.com/rafayshhh/shhh-brightness-toggle/issues

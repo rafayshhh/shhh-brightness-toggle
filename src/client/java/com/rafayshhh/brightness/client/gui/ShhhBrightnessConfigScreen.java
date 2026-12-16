@@ -14,7 +14,7 @@ import net.minecraft.network.chat.TextComponent;
 import net.minecraft.network.chat.TranslatableComponent;
 
 /**
- * In-game configuration screen for Shhh Brightness Toggle (Minecraft 1.18.2).
+ * In-game configuration screen for Shhh Brightness Toggle (Minecraft 1.17.1).
  * Accessible via Mod Menu or custom keybinds.
  */
 public class ShhhBrightnessConfigScreen extends Screen {
