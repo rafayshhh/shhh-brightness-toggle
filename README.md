@@ -4,9 +4,9 @@
 
 # Shhh Brightness Toggle
 
-**A simple client-side brightness and fullbright mod for Minecraft 1.19.4 on Fabric.**
+**A simple client-side brightness and fullbright mod for Minecraft 1.19.3 on Fabric.**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.19.4-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.19.3-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
 [![Fabric](https://img.shields.io/badge/Loader-Fabric-lightgrey?style=flat-square&logo=fabric)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
@@ -24,7 +24,7 @@
 
 | Minecraft Version | Mod Loader | Status |
 | :--- | :--- | :--- |
-| 1.19.4 | Fabric | Released |
+| 1.19.3 | Fabric | Released |
 
 ---
 
@@ -87,16 +87,16 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ## Requirements and Installation
 
 ### Requirements
-- **Minecraft**: 1.19.4
+- **Minecraft**: 1.19.3
 - **Fabric Loader**: 0.14.21 or newer
-- **Fabric API**: 0.87.0+1.19.4
-- **Java**: 17 (bundled with Minecraft 1.19.4 launchers)
-- **Mod Menu**: (Optional) For the in-game settings screen (version 6.3.1 for 1.19.4)
+- **Fabric API**: 0.76.1+1.19.3
+- **Java**: 17 (bundled with Minecraft 1.19.3 launchers)
+- **Mod Menu**: (Optional) For the in-game settings screen (version 5.1.0 for 1.19.3)
 
 ### How to Install
-1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 1.19.4.
-2. Download **[Fabric API](https://modrinth.com/mod/fabric-api)** for 1.19.4 and drop the `.jar` file into your `.minecraft/mods` folder.
-3. Download `shhh-brightness-toggle-1.0.0+mc1.19.4.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)**, **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)**, or **[Modrinth](https://modrinth.com/mod/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
+1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 1.19.3.
+2. Download **[Fabric API](https://modrinth.com/mod/fabric-api)** for 1.19.3 and drop the `.jar` file into your `.minecraft/mods` folder.
+3. Download `shhh-brightness-toggle-1.0.0+mc1.19.3.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** and put it into `.minecraft/mods`.
 4. (Optional) Put **[Mod Menu](https://modrinth.com/mod/modmenu)** into `.minecraft/mods` if you want to open the config screen in-game.
 
 ---
@@ -122,14 +122,14 @@ Your settings are saved in `.minecraft/config/shhh-brightness-toggle.json`:
 ## Compatibility and Server Rules
 
 - **Shader Packs (Iris / OptiFine)**: Fullbright does not work while an external shader pack is active. Shaders replace the vanilla lightmap pipeline with custom GLSL lighting passes. When shader packs are disabled, fullbright works normally.
-- **Sodium**: Sodium replaces vanilla's lightmap generation with its own optimized pipeline. Shhh Brightness Toggle uses non-destructive SpongePowered Mixin `@Redirect` hooks with `require = 0`, ensuring it will never crash if Sodium or another custom renderer is installed; however, fullbright does not take effect when Sodium's custom lighting pipeline takes over.
+- Custom renderers such as Sodium may replace the vanilla lightmap. Compatibility has not been verified.
 - **Server Rules**: Some multiplayer servers consider fullbright an unfair advantage. Always check server rules before using this mod online. Use at your own risk.
 
 ---
 
 ## Building from Source
 
-If you want to build the mod from source, use JDK 17 (or newer with Java 17 release target).
+If you want to build the mod from source, use JDK 25 with the Java 17 release target.
 
 **Windows (Command Prompt):**
 ```cmd
@@ -142,7 +142,7 @@ gradlew.bat build
 ```
 
 The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc1.19.4.jar`
+`build/libs/shhh-brightness-toggle-1.0.0+mc1.19.3.jar`
 
 ---
 
