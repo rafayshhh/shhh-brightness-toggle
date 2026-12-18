@@ -1,31 +1,42 @@
 # Contributing to Shhh Brightness Toggle
 
-Thank you for your interest in improving Shhh Brightness Toggle.
+## Choose the right branch
 
-## Ways to Contribute
-- Bug Reports: If you run into a bug or crash, please open an issue on GitHub with steps to reproduce it and a log if possible.
-- Feature Requests: If you have an idea for an improvement, feel free to open a feature request.
-- Pull Requests: Bug fixes and improvements are welcome.
+Use the [version guide](docs/versions.md) to find the source branch for your Minecraft version **and** loader. Open a pull request against that branch for a fix. For example, a Forge 1.19.2 fix belongs on `mc/1.19.2-forge`, while Fabric 1.19.2 uses `mc/1.19.2`.
 
-## Development Guidelines
-1. Target: Minecraft 26.3, Java 25, Fabric Loader 0.20+.
-2. Client-Side Only: All code belongs in the client source set (`src/client/java`). Never send network packets to servers or require server-side code.
-3. Compatibility: Keep mixin injections minimal and non-destructive. Do not break compatibility with mods like Sodium or Iris.
-4. Clean Code: Keep the codebase readable, well-commented, and lightweight.
+`main` contains the Fabric 26.3 source and the project-wide documentation. Send updates to the download table, version guide and changelog here.
 
-## Building from Source
-Use JDK 25. Set `JAVA_HOME` to your JDK 25 directory, then run the Gradle build.
+## Build Fabric 26.3 on main
 
-**Windows (Command Prompt):**
-```cmd
-set "JAVA_HOME=C:\Path\To\Your\JDK-25"
-gradlew.bat build
-```
+Point `JAVA_HOME` to JDK 25. Check `java -version`, then run the wrapper from the repository root.
 
-**Linux / macOS:**
-```bash
-export JAVA_HOME=/path/to/your/jdk-25
-./gradlew build
-```
+| Environment | Build | Launch the development client |
+| --- | --- | --- |
+| Windows PowerShell | `.\gradlew.bat build` | `.\gradlew.bat runClient` |
+| macOS or Linux | `sh gradlew build` | `sh gradlew runClient` |
 
-The compiled JAR will be in `build/libs/`.
+The runtime JAR lands in `build/libs/`. Use the file without a `-sources` or `-dev` suffix. The [build workflow](.github/workflows/build.yml) runs the Gradle build on JDK 25.
+
+For other branches, check that branch’s build files and workflow before choosing a JDK. The Java version used to run the game can differ from the JDK that Gradle needs.
+
+## Test a change
+
+Keep the mod client-side. On `main`, put client code in `src/client/java`. Keep rendering hooks narrow and avoid adding server dependencies or network traffic.
+
+1. Enter a dark area, press **B** twice and check that the original brightness returns.
+2. Step through 10% to 100% with the arrow keys. Check both limits, key rebinding and colored feedback.
+3. Save a level, leave the world and relaunch. Check that settings persist and normal brightness returns when fullbright is off.
+4. For rendering changes, enter a world with fullbright active and no Night Vision. Then try real Night Vision and Conduit Power.
+5. For settings changes, try Fabric with and without Mod Menu. On Forge or NeoForge, test the Mods screen, `/shhh` and `/shhh toggle`.
+
+In the pull request, list the Minecraft version, loader, Java version, build command and client checks you ran. Include screenshots for visible changes and call out anything you could not test.
+
+## Document a release
+
+- Link the published GitHub release in the [download table](README.md#supported-versions). Check that its Assets include the matching runtime JAR.
+- Update the [version guide](docs/versions.md) with the branch, Java runtime, loader and applicable Fabric API version. Record the change in the [changelog](CHANGELOG.md).
+- Count each Minecraft version and loader pair once. A patch replaces the existing link for that pair. A new port may increase the build count without adding a new Minecraft version.
+
+## Feedback
+
+[Report a bug](https://github.com/rafayshhh/shhh-brightness-toggle/issues/new?template=bug_report.yml) with steps to reproduce it, or [request a feature or port](https://github.com/rafayshhh/shhh-brightness-toggle/issues/new?template=feature_request.yml). Remove personal information and credentials from any logs you share.
