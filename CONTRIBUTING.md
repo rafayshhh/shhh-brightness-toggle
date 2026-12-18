@@ -8,7 +8,7 @@ Thank you for your interest in improving Shhh Brightness Toggle.
 - Pull Requests: Bug fixes and improvements are welcome.
 
 ## Development Guidelines
-1. Target: Minecraft 1.15.2, Java 8, Fabric Loader 0.14.21+.
+1. Target: Minecraft 1.14.4, Java 8, Fabric Loader 0.14.21+.
 2. Client-Side Only: All code belongs in the client-only implementation (`src/main/java`). Never send network packets to servers or require server-side code.
 3. Compatibility: Keep mixin injections minimal and non-destructive. Do not break compatibility with mods like Sodium or Iris.
 4. Clean Code: Keep the codebase readable, well-commented, and lightweight.

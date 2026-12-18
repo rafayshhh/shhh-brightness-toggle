@@ -4,9 +4,9 @@
 
 # Shhh Brightness Toggle
 
-**A simple client-side brightness and fullbright mod for Minecraft 1.15.2 on Fabric.**
+**A simple client-side brightness and fullbright mod for Minecraft 1.14.4 on Fabric.**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.15.2-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.14.4-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
 [![Fabric](https://img.shields.io/badge/Loader-Fabric-lightgrey?style=flat-square&logo=fabric)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-8-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
@@ -22,7 +22,7 @@
 
 ## Getting started
 
-This branch targets **Minecraft 1.15.2 with Fabric**. Install the matching Fabric API alongside the mod. Remove older copies of the mod from the same instance before launching.
+This branch targets **Minecraft 1.14.4 with Fabric**. Install the matching Fabric API alongside the mod. Remove older copies of the mod from the same instance before launching.
 
 [Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
 
@@ -30,7 +30,7 @@ This branch targets **Minecraft 1.15.2 with Fabric**. Install the matching Fabri
 
 | Minecraft Version | Mod Loader | Status |
 | :--- | :--- | :--- |
-| 1.15.2 | Fabric | Released |
+| 1.14.4 | Fabric | Released |
 
 ---
 
@@ -93,16 +93,16 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ## Requirements and Installation
 
 ### Requirements
-- **Minecraft**: 1.15.2
+- **Minecraft**: 1.14.4
 - **Fabric Loader**: 0.14.21 or newer
-- **Fabric API**: 0.28.5+1.15
+- **Fabric API**: 0.28.5+1.14
 - **Java**: 8 or newer
-- **Mod Menu**: (Optional) For the in-game settings screen (version 1.10.7 for 1.15.2)
+- **Mod Menu**: (Optional) For the in-game settings screen (version 1.7.18 for 1.14.4)
 
 ### How to Install
-1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 1.15.2.
-2. Download **[Fabric API](https://modrinth.com/mod/fabric-api)** for 1.15.2 and drop the `.jar` file into your `.minecraft/mods` folder.
-3. Download `shhh-brightness-toggle-1.0.0+mc1.15.2.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** and put it into `.minecraft/mods`.
+1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 1.14.4.
+2. Download **[Fabric API](https://modrinth.com/mod/fabric-api)** for 1.14.4 and drop the `.jar` file into your `.minecraft/mods` folder.
+3. Download `shhh-brightness-toggle-1.0.0+mc1.14.4.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** and put it into `.minecraft/mods`.
 4. (Optional) Put **[Mod Menu](https://modrinth.com/mod/modmenu)** into `.minecraft/mods` if you want to open the config screen in-game.
 
 ---
@@ -135,14 +135,14 @@ Your settings are saved in `.minecraft/config/shhh-brightness-toggle.json`:
 
 ## Building from Source
 
-Build from the root of `mc/1.15.2`. The [build workflow](.github/workflows/build.yml) uses JDK 25. The [Gradle build](build.gradle) targets Java 8 for the mod.
+Build from the root of `mc/1.14.4`. The [build workflow](.github/workflows/build.yml) uses JDK 25. The [Gradle build](build.gradle) targets Java 8 for the mod.
 
 | Environment | Command |
 | --- | --- |
 | Windows PowerShell | `.\gradlew.bat build` |
 | macOS or Linux | `./gradlew build` |
 
-Find the compiled mod in `build/libs/`. Choose the runtime JAR for Minecraft 1.15.2 and Fabric. Leave any sources or development JARs out of the game’s `mods/` directory.
+Find the compiled mod in `build/libs/`. Choose the runtime JAR for Minecraft 1.14.4 and Fabric. Leave any sources or development JARs out of the game’s `mods/` directory.
 
 ---
 

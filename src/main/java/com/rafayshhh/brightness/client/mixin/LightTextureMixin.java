@@ -56,11 +56,11 @@ public class LightTextureMixin {
 		),
 		require = 0
 	)
-	private float shhh_modifyNightVisionScale(LivingEntity entity, float partialTicks) {
+	private float shhh_modifyNightVisionScale(GameRenderer renderer, LivingEntity entity, float partialTicks) {
 		ShhhBrightnessToggleClient.isMixinActive = true;
 		float vanillaValue = 0.0f;
 		if (entity.hasEffect(MobEffects.NIGHT_VISION)) {
-			vanillaValue = GameRenderer.getNightVisionScale(entity, partialTicks);
+			vanillaValue = renderer.getNightVisionScale(entity, partialTicks);
 		}
 		if (!ShhhBrightnessConfig.get().enabled) {
 			return vanillaValue;

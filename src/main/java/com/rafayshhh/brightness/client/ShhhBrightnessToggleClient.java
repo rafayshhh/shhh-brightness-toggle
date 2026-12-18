@@ -18,7 +18,7 @@ import org.apache.logging.log4j.Logger;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * Main client entrypoint for Shhh Brightness Toggle (Minecraft 1.15.2).
+ * Main client entrypoint for Shhh Brightness Toggle (Minecraft 1.14.4).
  * Option B: Pure lightmap night-vision scaling via LightTextureMixin.
  * Includes safe diagnostics to detect silent mixin failures without per-frame overhead.
  */
@@ -89,7 +89,7 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 		// 1. Initialize configuration from disk
 		ShhhBrightnessConfig.load();
 
-		LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 1.15.2 (Lightmap Night-Vision Scaling).");
+		LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 1.14.4 (Lightmap Night-Vision Scaling).");
 
 		// 2. Lifecycle hooks for state consistency and diagnostic reset
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
@@ -202,7 +202,7 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 		return ShhhBrightnessConfig.get().level;
 	}
 
-	// Minecraft 1.15 supports named formatting colors instead of RGB text.
+	// Minecraft 1.14 supports named formatting colors instead of RGB text.
 	public static ChatFormatting getLevelColor(float level) {
 		if (level <= 0.3f) return ChatFormatting.RED;
 		if (level <= 0.5f) return ChatFormatting.GOLD;
@@ -219,7 +219,7 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 		}
 
 		if (ShhhBrightnessConfig.get().coloredText) {
-			// The 1.15 overlay flattens components to plain text.
+			// The 1.14 overlay flattens components to plain text.
 			message = new TextComponent(message.withStyle(color).getColoredString());
 		}
 
