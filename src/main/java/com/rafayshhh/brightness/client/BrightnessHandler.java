@@ -1,6 +1,7 @@
 package com.rafayshhh.brightness.client;
 
 import com.rafayshhh.brightness.client.config.ShhhBrightnessConfig;
+import com.rafayshhh.brightness.client.gui.ShhhBrightnessConfigScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiOptions;
 import net.minecraft.client.gui.GuiVideoSettings;
@@ -8,11 +9,11 @@ import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.event.world.WorldEvent;
-import net.minecraftforge.fml.client.registry.ClientRegistry;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.gameevent.InputEvent;
-import net.minecraftforge.fml.common.gameevent.TickEvent;
-import net.minecraftforge.fml.common.network.FMLNetworkEvent;
+import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.InputEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+import cpw.mods.fml.common.network.FMLNetworkEvent;
 import org.lwjgl.input.Keyboard;
 
 public class BrightnessHandler {
@@ -22,6 +23,13 @@ public class BrightnessHandler {
 
     private static float savedVanillaGamma = 1.0f;
     private static boolean hasCapturedVanillaGamma = false;
+
+    private static boolean configRequested;
+
+    public static void requestConfigScreen() {
+        // 1.7.10 closes chat after command processing. Open settings at tick end.
+        configRequested = true;
+    }
 
     public static void init() {
         ClientRegistry.registerKeyBinding(KEY_TOGGLE);
@@ -124,6 +132,13 @@ public class BrightnessHandler {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.gameSettings == null) {
             return;
+        }
+
+        if (configRequested) {
+            configRequested = false;
+            if (mc.thePlayer != null) {
+                mc.displayGuiScreen(new ShhhBrightnessConfigScreen(null));
+            }
         }
 
         if (!hasCapturedVanillaGamma) {

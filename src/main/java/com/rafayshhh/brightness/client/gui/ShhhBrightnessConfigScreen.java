@@ -5,7 +5,6 @@ import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.util.EnumChatFormatting;
 
-import java.io.IOException;
 
 public class ShhhBrightnessConfigScreen extends GuiScreen {
     private final GuiScreen parentScreen;
@@ -58,7 +57,7 @@ public class ShhhBrightnessConfigScreen extends GuiScreen {
     }
 
     @Override
-    protected void actionPerformed(GuiButton button) throws IOException {
+    protected void actionPerformed(GuiButton button) {
         ShhhBrightnessConfig config = ShhhBrightnessConfig.get();
 
         if (button.id == 1) {
@@ -77,7 +76,7 @@ public class ShhhBrightnessConfigScreen extends GuiScreen {
     }
 
     @Override
-    protected void keyTyped(char typedChar, int keyCode) throws IOException {
+    protected void keyTyped(char typedChar, int keyCode) {
         if (keyCode == 1) { // Escape
             ShhhBrightnessConfig.get().save();
             this.mc.displayGuiScreen(this.parentScreen);

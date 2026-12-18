@@ -2,9 +2,9 @@
   {
     "modid": "shhh-brightness-toggle",
     "name": "Shhh Brightness Toggle",
-    "description": "A simple client-side brightness mod for Minecraft 1.8.9. Lets you toggle fullbright with a keybind, step the brightness level up and down, and adjust settings in-game.",
+    "description": "A simple client-side brightness mod for Minecraft 1.7.10. Lets you toggle fullbright with a keybind, step the brightness level up and down, and adjust settings in-game.",
     "version": "${version}",
-    "mcversion": "1.8.9",
+    "mcversion": "1.7.10",
     "url": "https://modrinth.com/mod/shhh-brightness-toggle",
     "updateUrl": "",
     "authorList": ["RafayShhh"],

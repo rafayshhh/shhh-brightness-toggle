@@ -11,6 +11,8 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 public class ShhhBrightnessConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -76,13 +78,11 @@ public class ShhhBrightnessConfig {
             File file = getConfigFile();
             File tempFile = new File(file.getParentFile(), file.getName() + ".tmp");
 
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
-                GSON.toJson(this, writer);
-                writer.flush();
-                if (file.exists()) {
-                    file.delete();
+            try {
+                try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile))) {
+                    GSON.toJson(this, writer);
                 }
-                tempFile.renameTo(file);
+                Files.move(tempFile.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 markSaved();
             } catch (IOException e) {
                 System.err.println("[Shhh Brightness Toggle] Failed to save config: " + e.getMessage());

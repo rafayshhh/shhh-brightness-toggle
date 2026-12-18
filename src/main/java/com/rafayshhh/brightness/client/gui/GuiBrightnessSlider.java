@@ -3,7 +3,7 @@ package com.rafayshhh.brightness.client.gui;
 import com.rafayshhh.brightness.client.config.ShhhBrightnessConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.renderer.GlStateManager;
+import org.lwjgl.opengl.GL11;
 import net.minecraft.util.EnumChatFormatting;
 
 public class GuiBrightnessSlider extends GuiButton {
@@ -40,7 +40,7 @@ public class GuiBrightnessSlider extends GuiButton {
     }
 
     @Override
-    protected int getHoverState(boolean mouseOver) {
+    public int getHoverState(boolean mouseOver) {
         return 0;
     }
 
@@ -91,7 +91,7 @@ public class GuiBrightnessSlider extends GuiButton {
     public void drawButton(Minecraft mc, int mouseX, int mouseY) {
         if (this.visible) {
             mc.getTextureManager().bindTexture(buttonTextures);
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+            GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             this.hovered = mouseX >= this.xPosition && mouseY >= this.yPosition && mouseX < this.xPosition + this.width && mouseY < this.yPosition + this.height;
 
             this.drawTexturedModalRect(this.xPosition, this.yPosition, 0, 46, this.width / 2, this.height);
@@ -100,7 +100,7 @@ public class GuiBrightnessSlider extends GuiButton {
             this.mouseDragged(mc, mouseX, mouseY);
 
             int handleX = (int) (this.sliderValue * (float) (this.width - 8));
-            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+            GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             this.drawTexturedModalRect(this.xPosition + handleX, this.yPosition, 0, 66, 4, 20);
             this.drawTexturedModalRect(this.xPosition + handleX + 4, this.yPosition, 196, 66, 4, 20);
 

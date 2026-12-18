@@ -1,4 +1,4 @@
-name: Build & Verify (1.8.9 Forge)
+name: Build & Verify (1.7.10 Forge)
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Build Forge 1.8.9 Mod
+    name: Build Forge 1.7.10 Mod
     runs-on: ubuntu-latest
 
     steps:
@@ -37,5 +37,5 @@ jobs:
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: shhh-brightness-toggle-1.8.9-build
+          name: shhh-brightness-toggle-1.7.10-build
           path: build/libs/*.jar

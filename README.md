@@ -4,9 +4,9 @@
 
 # Shhh Brightness Toggle
 
-**A simple client-side brightness and fullbright mod for Minecraft 1.8.9 on Minecraft Forge.**
+**A simple client-side brightness and fullbright mod for Minecraft 1.7.10 on Minecraft Forge.**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.8.9-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.7.10-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
 [![Forge](https://img.shields.io/badge/Loader-Forge-orange?style=flat-square)](https://files.minecraftforge.net/)
 [![Java](https://img.shields.io/badge/Java-8-blue?style=flat-square&logo=openjdk)](https://adoptium.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
@@ -22,7 +22,7 @@
 
 ## Getting started
 
-This branch targets **Minecraft 1.8.9 with Forge**. Use the Forge build for this exact game version. Remove older copies of the mod from the same instance before launching.
+This branch targets **Minecraft 1.7.10 with Forge**. Use the Forge build for this exact game version. Remove older copies of the mod from the same instance before launching.
 
 [Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
 
@@ -30,7 +30,7 @@ This branch targets **Minecraft 1.8.9 with Forge**. Use the Forge build for this
 
 | Minecraft Version | Mod Loader | Status |
 | :--- | :--- | :--- |
-| 1.8.9 | Forge | Ready |
+| 1.7.10 | Forge | Ready |
 
 ---
 
@@ -40,9 +40,8 @@ This branch targets **Minecraft 1.8.9 with Forge**. Use the Forge build for this
 - **Step brightness up and down**: Use the Up and Down arrow keys to adjust brightness between 10% and 100% in 10% steps.
 - **Color-coded actionbar feedback**: When you change brightness, an on-screen message appears right above your hotbar. The text color shifts from red at low levels, to yellow at mid levels, to green at 100%. You can turn this off in settings if you prefer plain text.
 - **No potion icons or particles**: Operates cleanly without applying fake Night Vision status effects, ensuring zero potion swirls on your screen and no potion icon in your inventory or HUD.
-- **Zero options.txt tampering**: Operates in memory and restores your vanilla brightness setting automatically on world leave, disconnect, or game shutdown.
+- **Vanilla brightness restoration**: Operates in memory and restores your vanilla brightness setting automatically on world leave, disconnect, or game shutdown.
 - **In-game config screen**: Access the settings GUI via the `/shhh` command or via the Forge Mods list screen ("Config" button).
-- **OptiFine Compatible**: Fully compatible with OptiFine 1.8.9 HD U M5 and all standard 1.8.9 shaders/enhancements.
 - **Saves your settings**: Preferences are saved in `.minecraft/config/shhh-brightness-toggle.json` and recover automatically if corrupted.
 - **Client-side only**: Everything runs on your computer. It sends no network packets to servers and does not need to be installed on any server you play on.
 
@@ -70,34 +69,33 @@ You can rebind all three keys in **Options -> Controls**:
 ## Requirements and Installation
 
 ### Requirements
-- **Minecraft**: 1.8.9
-- **Minecraft Forge**: 11.15.1.2318 or newer
-- **Java**: 8 or newer
+- **Minecraft**: 1.7.10
+- **Minecraft Forge**: 10.13.4.1614
+- **Java**: 8
 
 ### How to Install
-1. Make sure you have **Minecraft Forge 1.8.9** installed.
-2. Download `shhh-brightness-toggle-1.0.0+mc1.8.9.jar` and drop it into your `.minecraft/mods` folder.
-3. Launch Minecraft with the Forge 1.8.9 profile.
+1. Make sure you have **Minecraft Forge 1.7.10** installed.
+2. Download `shhh-brightness-toggle-1.0.0+mc1.7.10-forge.jar` and drop it into your `.minecraft/mods` folder.
+3. Launch Minecraft with the Forge 1.7.10 profile.
 
 ---
 
 ## Compatibility and Server Rules
 
-- **OptiFine**: Fully compatible with OptiFine 1.8.9.
 - **Server Rules**: Some multiplayer servers consider fullbright an unfair advantage. Always check server rules before using this mod online. Use at your own risk.
 
 ---
 
 ## Building from Source
 
-Build from the root of `mc/1.8.9`. The [build workflow](.github/workflows/build.yml) uses JDKs 8 and 17. The [Gradle build](build.gradle) targets Java 8 for the mod.
+Build from the root of `mc/1.7.10-forge`. The [build workflow](.github/workflows/build.yml) uses JDKs 8 and 17. The [Gradle build](build.gradle) targets Java 8 for the mod.
 
 | Environment | Command |
 | --- | --- |
 | Windows PowerShell | `.\gradlew.bat build` |
 | macOS or Linux | `./gradlew build` |
 
-Find the compiled mod in `build/libs/`. Choose the runtime JAR for Minecraft 1.8.9 and Forge. Leave any sources or development JARs out of the game’s `mods/` directory.
+Find the compiled mod in `build/libs/`. Choose the runtime JAR for Minecraft 1.7.10 and Forge. Leave any sources or development JARs out of the game’s `mods/` directory.
 
 ---
 

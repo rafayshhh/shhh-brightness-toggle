@@ -2,16 +2,19 @@ package com.rafayshhh.brightness.client.command;
 
 import com.rafayshhh.brightness.client.BrightnessHandler;
 import com.rafayshhh.brightness.client.config.ShhhBrightnessConfig;
-import com.rafayshhh.brightness.client.gui.ShhhBrightnessConfigScreen;
-import net.minecraft.client.Minecraft;
 import net.minecraft.command.CommandBase;
-import net.minecraft.command.CommandException;
+import net.minecraft.command.ICommand;
 import net.minecraft.command.ICommandSender;
 
 import java.util.Arrays;
 import java.util.List;
 
 public class CommandShhh extends CommandBase {
+    @Override
+    public int compareTo(Object other) {
+        return getCommandName().compareTo(((ICommand) other).getCommandName());
+    }
+
     @Override
     public String getCommandName() {
         return "shhh";
@@ -38,7 +41,7 @@ public class CommandShhh extends CommandBase {
     }
 
     @Override
-    public void processCommand(ICommandSender sender, String[] args) throws CommandException {
+    public void processCommand(ICommandSender sender, String[] args) {
         if (args.length > 0 && args[0].equalsIgnoreCase("toggle")) {
             ShhhBrightnessConfig config = ShhhBrightnessConfig.get();
             config.enabled = !config.enabled;
@@ -47,11 +50,6 @@ public class CommandShhh extends CommandBase {
             return;
         }
 
-        Minecraft.getMinecraft().addScheduledTask(new Runnable() {
-            @Override
-            public void run() {
-                Minecraft.getMinecraft().displayGuiScreen(new ShhhBrightnessConfigScreen(null));
-            }
-        });
+        BrightnessHandler.requestConfigScreen();
     }
 }
