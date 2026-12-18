@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Build Fabric Mod (1.21.8)
+    name: Build Fabric Mod (1.21.7)
     runs-on: ubuntu-latest
 
     steps:

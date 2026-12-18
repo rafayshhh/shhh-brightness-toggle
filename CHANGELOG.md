@@ -5,11 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0+mc1.21.8] - 2026-11-29
+## [1.0.0+mc1.21.7] - 2026-12-18
 
 ### Ported
-- Initial port of Shhh Brightness Toggle to Minecraft 1.21.8 on Fabric.
-- Compiled against Java 21, Fabric Loader >=0.16.10, and Fabric API 0.136.1+1.21.8 with official Mojang mappings.
+- Initial port of Shhh Brightness Toggle to Minecraft 1.21.7 on Fabric.
+- Compiled against Java 21, Fabric Loader >=0.16.10, and Fabric API 0.129.0+1.21.7 with official Mojang mappings.
 
 ### Features
 - Brightness toggle keybind (B by default) to turn fullbright on or off while playing.
