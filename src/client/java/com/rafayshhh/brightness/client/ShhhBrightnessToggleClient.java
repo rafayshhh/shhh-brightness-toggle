@@ -18,7 +18,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Main client entrypoint for Shhh Brightness Toggle (Minecraft 1.21.10).
+ * Main client entrypoint for Shhh Brightness Toggle (Minecraft 1.21.9).
  * Option B: Pure lightmap night-vision scaling via LightTextureMixin.
  * Includes safe diagnostics to detect silent mixin failures without per-frame overhead.
  */
@@ -91,7 +91,7 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 		// 1. Initialize configuration from disk
 		ShhhBrightnessConfig.load();
 
-		LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 1.21.10 (Lightmap Night-Vision Scaling).");
+		LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 1.21.9 (Lightmap Night-Vision Scaling).");
 
 		// 2. Lifecycle hooks for state consistency and diagnostic reset
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
