@@ -61,7 +61,7 @@ The installation steps and build commands on `main` cover **Minecraft 26.3 with 
 | 1.20.4 | NeoForge | [1.0.0](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc1.20.4-neoforge) | [`mc/1.20.4-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.4-neoforge) |
 | 1.21.1 | NeoForge | Released | [`mc/1.21.1-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.1-neoforge) |
 | 1.21 | Fabric | Released | [`mc/1.21.0`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.0) |
-| 1.20.6 | Fabric | Released | [`mc/1.20.6`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.6) |
+| 1.20.6 | Fabric | [1.0.1](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.1%2Bmc1.20.6) | [`mc/1.20.6`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.6) |
 | 1.20.4 | Fabric | Released | [`mc/1.20.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.4) |
 | 1.20.2 | Fabric | Released | [`mc/1.20.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.2) |
 | 1.20.1 | Fabric | Released | [`mc/1.20.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.1) |
