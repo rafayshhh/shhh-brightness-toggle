@@ -1,6 +1,6 @@
-# Shhh Brightness Toggle 1.0.0 (Minecraft 1.21.8) Release Notes
+# Shhh Brightness Toggle 1.0.0 (Minecraft 1.21.6) Release Notes
 
-Port of Shhh Brightness Toggle to Minecraft 1.21.8 on Fabric.
+Port of Shhh Brightness Toggle to Minecraft 1.21.6 on Fabric.
 
 ## Features
 - Fullbright Toggle: Press B (default) to turn brightness on and off while playing.
@@ -13,9 +13,9 @@ Port of Shhh Brightness Toggle to Minecraft 1.21.8 on Fabric.
 - Client-Side Only: Runs locally without server installation.
 
 ## Requirements
-- Minecraft: 1.21.8
+- Minecraft: 1.21.6
 - Fabric Loader: 0.16.10 or newer
-- Fabric API: 0.136.1+1.21.8
+- Fabric API: 0.128.2+1.21.6
 - Java: 21
 - Mod Menu: 15.0.2 (Optional, for opening the settings screen in-game)
 
