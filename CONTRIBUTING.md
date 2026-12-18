@@ -14,7 +14,7 @@ Thank you for your interest in improving Shhh Brightness Toggle.
 4. Clean Code: Keep the codebase readable, well-commented, and lightweight.
 
 ## Building from Source
-Use JDK 25. Set `JAVA_HOME` to your JDK 25 directory, then run the Gradle build.
+Install Java 8 for the Minecraft toolchain and use JDK 25 for Gradle. Set `JAVA_HOME` to your JDK 25 directory, then run the Gradle build.
 
 **Windows (Command Prompt):**
 ```cmd
