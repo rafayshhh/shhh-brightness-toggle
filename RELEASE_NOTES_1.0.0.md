@@ -1,31 +1,29 @@
-# Shhh Brightness Toggle 1.0.0 Release Notes
+# Shhh Brightness Toggle 1.0.0 for Fabric 26.3
 
-Initial release of Shhh Brightness Toggle for Minecraft 26.3 on Fabric.
+These notes cover the original Minecraft 26.3 release on Fabric. For other versions and loaders, use the [download table](README.md#supported-versions) and [changelog](CHANGELOG.md).
 
-## Features
-- Fullbright Toggle: Press B (default) to turn brightness on and off while playing.
-- Brightness Level Stepping: Use the Up Arrow and Down Arrow keys (default) to increase or decrease brightness between 10% and 100% in 10% steps.
-- Lightmap-Based Rendering: Adjusts ambient light levels directly through Minecraft's lightmap rendering instead of using a fake Night Vision status effect. This avoids potion swirl particles and inventory HUD potion icons.
-- Dynamic Color Feedback: Actionbar messages and the settings slider display color feedback that changes based on your brightness level (red at 10%, yellow at mid levels, green at 100%). This can be turned off in the settings if you prefer plain text.
-- Vanilla Gamma Restoration: Automatically remembers your original vanilla brightness setting and restores it whenever you toggle the mod off, leave a world, disconnect from a server, or close the game.
-- In-Game Settings Screen: An in-game configuration menu accessible through Mod Menu (optional), allowing you to toggle fullbright, adjust the brightness slider, and toggle colored messages.
-- Configuration Persistence: Settings are saved to `.minecraft/config/shhh-brightness-toggle.json` and automatically reset to safe defaults if the file is missing, empty, or corrupted.
-- Client-Side Only: The mod runs entirely on your client and does not need to be installed on servers.
+[Original GitHub release](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0) · [Installation](README.md#installation) · [Controls](README.md#controls)
 
 ## Requirements
-- Minecraft: 26.3
-- Fabric Loader: 0.20.1 or newer
-- Fabric API: 0.166.2+26.3
-- Java: 25
-- Mod Menu: (Optional) for opening the settings screen in-game
 
-## Server Rules Warning
-Some multiplayer servers do not allow fullbright or brightness adjustment mods. Check your server's rules before using this mod online. Use at your own risk.
+| Component | Version |
+| --- | --- |
+| Minecraft Java Edition | 26.3 |
+| Fabric Loader | 0.20.1 or newer |
+| Fabric API | 0.166.2+26.3 |
+| Java | 25 |
+| Mod Menu | Optional for in-game settings |
 
-## Known Risks and Compatibility
-- Minecraft Internal Classes: This mod injects into Minecraft's internal lightmap rendering class (`LightmapRenderStateExtractor`). In future Minecraft updates, Mojang may alter or rename this class, which may require an update to the mod to remain compatible.
-- Mod Compatibility: Designed to work alongside lighting mods like Sodium and Iris by injecting at the end of the rendering pipeline. However, it has not yet been tested with every combination of mods. If you encounter any conflicts, please report them on GitHub.
+## Features
 
-## Support and Feedback
-- Report bugs or request features: https://github.com/rafayshhh/shhh-brightness-toggle/issues
-- Source code: https://github.com/rafayshhh/shhh-brightness-toggle
+- Press **B** to toggle brightness. The up and down arrow keys adjust the level in 10% steps from 10% to 100%. All three keys can be rebound.
+- The mod adjusts Minecraft’s lightmap without adding a Night Vision effect, potion particles or an inventory icon.
+- The on-screen message and slider change from red through yellow to green as the level increases. Mod Menu lets you turn off colors and adjust the level with a slider.
+- The mod saves settings in `config/shhh-brightness-toggle.json` and restores defaults if the file is missing, empty or malformed.
+- Normal brightness returns when you disable fullbright, leave a world, disconnect or close Minecraft.
+
+## Compatibility
+
+This client-only release hooks into `LightmapRenderStateExtractor` in Minecraft 26.3. Shader packs and other renderers can change the lightmap. If you see a conflict with Sodium, Iris or a shader pack, include the versions and whether it happens with shaders disabled in your [bug report](https://github.com/rafayshhh/shhh-brightness-toggle/issues/new?template=bug_report.yml).
+
+Check the server’s fullbright rules before using the mod online.
