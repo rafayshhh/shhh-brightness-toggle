@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.rafayshhh.brightness'
-version = '1.0.0+mc1.19.2-forge'
+version = '1.0.0+mc1.16.5-forge'
 base.archivesName = 'shhh-brightness-toggle'
 
 repositories {
@@ -44,20 +44,20 @@ repositories.configureEach { repo ->
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release = 17
+    options.release = 8
     options.encoding = 'UTF-8'
 }
 
 unimined.minecraft {
-    version '1.19.2'
+    version '1.16.5'
 
     minecraftForge {
-        loader '43.5.0'
+        loader '36.2.34'
         mixinConfig 'shhh-brightness-toggle.mixins.json'
     }
 
@@ -70,6 +70,7 @@ unimined.minecraft {
 }
 
 processResources {
+    from('src/main/resources/assets/shhh-brightness-toggle/icon.png')
     inputs.property 'version', project.version
 
     filesMatching('META-INF/mods.toml') {

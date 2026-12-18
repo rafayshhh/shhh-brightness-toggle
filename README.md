@@ -4,11 +4,11 @@
 
 # Shhh Brightness Toggle
 
-**A simple client-side brightness and fullbright mod for Minecraft 1.19.2 on Minecraft Forge.**
+**A simple client-side brightness and fullbright mod for Minecraft 1.16.5 on Minecraft Forge.**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.19.2-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.16.5-2ea44f?style=flat-square&logo=minecraft)](https://minecraft.net/)
 [![Forge](https://img.shields.io/badge/Loader-Forge-orange?style=flat-square)](https://files.minecraftforge.net/)
-[![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
+[![Java](https://img.shields.io/badge/Java-8-orange?style=flat-square&logo=openjdk)](https://adoptium.net/)
 [![CurseForge](https://img.shields.io/badge/CurseForge-Shhh%20Brightness%20Toggle-f16436?style=flat-square&logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github)](https://github.com/rafayshhh/shhh-brightness-toggle)
@@ -25,7 +25,7 @@
 
 | Minecraft Version | Mod Loader | Status |
 | :--- | :--- | :--- |
-| 1.19.2 | Forge | Released |
+| 1.16.5 | Forge | Released |
 
 ---
 
@@ -64,27 +64,27 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ## Requirements and Installation
 
 ### Requirements
-- **Minecraft**: 1.19.2
-- **Minecraft Forge**: 43.2.0 or newer (compiled against 43.5.0)
-- **Java**: 17 or newer
+- **Minecraft**: 1.16.5
+- **Minecraft Forge**: 36.2.34 or newer in the 36.x series
+- **Java**: 8
 
 ### How to Install
-1. Make sure you have **Minecraft Forge 1.19.2** installed.
-2. Download `shhh-brightness-toggle-1.0.0+mc1.19.2-forge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and drop it into your `.minecraft/mods` folder.
-3. Launch Minecraft with the Forge 1.19.2 profile.
+1. Make sure you have **Minecraft Forge 1.16.5** installed.
+2. Download `shhh-brightness-toggle-1.0.0+mc1.16.5-forge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and drop it into your `.minecraft/mods` folder.
+3. Launch Minecraft with the Forge 1.16.5 profile.
 
 ---
 
 ## Building from Source
 
-To build from source using JDK 17+:
+To build from source using JDK 25:
 
 ```cmd
 gradlew.bat build
 ```
 
 The built JAR file will be located at:
-`build/libs/shhh-brightness-toggle-1.0.0+mc1.19.2-forge.jar`
+`build/libs/shhh-brightness-toggle-1.0.0+mc1.16.5-forge.jar`
 
 ---
 
