@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1+mc1.20.6] - 2026-12-18
+
+### Fixed
+- Fixed a world rendering crash when fullbright was enabled without an active Night Vision effect.
+- Preserved vanilla handling of real Night Vision and Conduit Power.
+
 ## [1.0.0+mc1.20.6] - 2026-11-29
 
 ### Ported

@@ -103,7 +103,7 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ### How to Install
 1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 1.20.6.
 2. Download **[Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)** for 1.20.6 and drop the `.jar` file into your `.minecraft/mods` folder.
-3. Download `shhh-brightness-toggle-1.0.0+mc1.20.6.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
+3. Download `shhh-brightness-toggle-1.0.1+mc1.20.6.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
 4. (Optional) Put **[Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu)** into `.minecraft/mods` if you want to open the config screen in-game.
 
 ---
