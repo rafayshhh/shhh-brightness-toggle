@@ -73,6 +73,7 @@ The installation steps and build commands on `main` cover **Minecraft 26.3 with 
 | 1.18.2 | Fabric | Released | [`mc/1.18.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.18.2) |
 | 1.17.1 | Fabric | [1.0.0](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc1.17.1) | [`mc/1.17.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.17.1) |
 | 1.16.5 | Fabric | Released | [`mc/1.16.5`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.16.5) |
+| 1.15.2 | Fabric | [1.0.0](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc1.15.2) | [`mc/1.15.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.15.2) |
 | 1.12.2 | Forge | Released | [`mc/1.12.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.12.2) |
 | 1.8.9 | Forge | Released | [`mc/1.8.9`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.8.9) |
 
