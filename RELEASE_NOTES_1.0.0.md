@@ -1,6 +1,6 @@
-# Shhh Brightness Toggle 1.0.0 (Minecraft 1.19.2 Forge) Release Notes
+# Shhh Brightness Toggle 1.0.0 (Minecraft 1.18.2 Forge) Release Notes
 
-Initial release of Shhh Brightness Toggle for Minecraft 1.19.2 on Minecraft Forge.
+Initial release of Shhh Brightness Toggle for Minecraft 1.18.2 on Minecraft Forge.
 
 ## Features
 - Fullbright Toggle: Press B (default) to turn brightness on and off while playing.
@@ -12,8 +12,8 @@ Initial release of Shhh Brightness Toggle for Minecraft 1.19.2 on Minecraft Forg
 - Client-Side Only: Runs entirely on your client and does not need to be installed on servers.
 
 ## Requirements
-- Minecraft: 1.19.2
-- Minecraft Forge: 43.2.0 or newer (compiled against 43.5.0)
+- Minecraft: 1.18.2
+- Minecraft Forge: 40.3.0 or newer in the 40.x series
 - Java: 17 or newer
 
 ## Server Rules Warning

@@ -9,10 +9,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.network.chat.TextColor;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.ClientRegistry;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import org.slf4j.Logger;
@@ -57,20 +59,20 @@ public class ShhhBrightnessToggleClient {
         diagnosticTicks = 0;
     }
 
-    public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
-        event.register(TOGGLE_KEY);
-        event.register(INCREASE_KEY);
-        event.register(DECREASE_KEY);
+    public static void onRegisterKeyMappings() {
+        ClientRegistry.registerKeyBinding(TOGGLE_KEY);
+        ClientRegistry.registerKeyBinding(INCREASE_KEY);
+        ClientRegistry.registerKeyBinding(DECREASE_KEY);
     }
 
     @SubscribeEvent
-    public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+    public static void onLoggingIn(ClientPlayerNetworkEvent.LoggedInEvent event) {
         saveVanillaGamma();
         resetDiagnostic();
     }
 
     @SubscribeEvent
-    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggedOutEvent event) {
         restoreVanillaGamma();
         resetDiagnostic();
     }
@@ -81,7 +83,7 @@ public class ShhhBrightnessToggleClient {
             Commands.literal("shhh")
                 .executes(ctx -> {
                     Minecraft mc = Minecraft.getInstance();
-                    mc.execute(() -> mc.setScreen(new ShhhBrightnessConfigScreen(null)));
+                    mc.tell(() -> mc.setScreen(new ShhhBrightnessConfigScreen(null)));
                     return 1;
                 })
                 .then(Commands.literal("toggle")
@@ -96,13 +98,13 @@ public class ShhhBrightnessToggleClient {
                             int percent = Math.round(config.level * 100.0f);
                             sendFeedback(
                                 client,
-                                Component.translatable("shhh-brightness-toggle.message.on", percent),
+                                new TranslatableComponent("shhh-brightness-toggle.message.on", percent),
                                 getLevelColor(config.level)
                             );
                         } else {
                             sendFeedback(
                                 client,
-                                Component.translatable("shhh-brightness-toggle.message.off"),
+                                new TranslatableComponent("shhh-brightness-toggle.message.off"),
                                 0xAAAAAA
                             );
                         }
@@ -133,13 +135,13 @@ public class ShhhBrightnessToggleClient {
                 int percent = Math.round(config.level * 100.0f);
                 sendFeedback(
                     client,
-                    Component.translatable("shhh-brightness-toggle.message.on", percent),
+                    new TranslatableComponent("shhh-brightness-toggle.message.on", percent),
                     getLevelColor(config.level)
                 );
             } else {
                 sendFeedback(
                     client,
-                    Component.translatable("shhh-brightness-toggle.message.off"),
+                    new TranslatableComponent("shhh-brightness-toggle.message.off"),
                     0xAAAAAA
                 );
             }
@@ -158,7 +160,7 @@ public class ShhhBrightnessToggleClient {
             int percent = Math.round(next * 100.0f);
             sendFeedback(
                 client,
-                Component.translatable("shhh-brightness-toggle.message.level", percent),
+                new TranslatableComponent("shhh-brightness-toggle.message.level", percent),
                 getLevelColor(next)
             );
         }
@@ -176,7 +178,7 @@ public class ShhhBrightnessToggleClient {
             int percent = Math.round(next * 100.0f);
             sendFeedback(
                 client,
-                Component.translatable("shhh-brightness-toggle.message.level", percent),
+                new TranslatableComponent("shhh-brightness-toggle.message.level", percent),
                 getLevelColor(next)
             );
         }
@@ -187,12 +189,12 @@ public class ShhhBrightnessToggleClient {
                 hasWarned = true;
                 LOGGER.warn("Shhh Brightness Toggle: the lightmap hook did not run. Another mod (for example a lighting mod) may be replacing it.");
                 client.player.displayClientMessage(
-                    Component.literal("Shhh Brightness Toggle: the lightmap hook did not run. Another mod (for example a lighting mod) may be replacing it.")
+                    new TextComponent("Shhh Brightness Toggle: the lightmap hook did not run. Another mod (for example a lighting mod) may be replacing it.")
                         .withStyle(ChatFormatting.GOLD),
                     false
                 );
                 client.player.displayClientMessage(
-                    Component.literal("Shhh Brightness Toggle: the lightmap hook did not run. Another mod may be replacing it.")
+                    new TextComponent("Shhh Brightness Toggle: the lightmap hook did not run. Another mod may be replacing it.")
                         .withStyle(ChatFormatting.RED),
                     true
                 );
