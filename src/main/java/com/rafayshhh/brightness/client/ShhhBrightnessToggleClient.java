@@ -11,8 +11,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.network.chat.TranslatableComponent;
 import org.apache.logging.log4j.LogManager;
@@ -20,7 +18,7 @@ import org.apache.logging.log4j.Logger;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * Main client entrypoint for Shhh Brightness Toggle (Minecraft 1.16.5).
+ * Main client entrypoint for Shhh Brightness Toggle (Minecraft 1.15.2).
  * Option B: Pure lightmap night-vision scaling via LightTextureMixin.
  * Includes safe diagnostics to detect silent mixin failures without per-frame overhead.
  */
@@ -91,7 +89,7 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 		// 1. Initialize configuration from disk
 		ShhhBrightnessConfig.load();
 
-		LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 1.18.2 (Lightmap Night-Vision Scaling).");
+		LOGGER.info("[Shhh Brightness Toggle] Initialized for Minecraft 1.15.2 (Lightmap Night-Vision Scaling).");
 
 		// 2. Lifecycle hooks for state consistency and diagnostic reset
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
@@ -132,7 +130,7 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 					sendFeedback(
 						client,
 						new TranslatableComponent("shhh-brightness-toggle.message.off"),
-						0xAAAAAA // Soft neutral gray for OFF state
+						ChatFormatting.GRAY // Soft neutral gray for OFF state
 					);
 				}
 			}
@@ -204,41 +202,25 @@ public class ShhhBrightnessToggleClient implements ClientModInitializer {
 		return ShhhBrightnessConfig.get().level;
 	}
 
-	/**
-	 * Computes a smooth color interpolation based on the brightness level.
-	 * 0.1 (10% low)  -> Vivid Red (#FF3C3C)
-	 * 0.55 (55% mid) -> Warm Gold / Yellow (#FFD700)
-	 * 1.0 (100% max) -> Clean Soft Green (#55FF88)
-	 */
-	public static int getLevelColor(float level) {
-		float t = Math.max(0.0f, Math.min(1.0f, (level - 0.1f) / 0.9f));
-		int r;
-		int g;
-		int b;
-		if (t < 0.5f) {
-			float factor = t / 0.5f;
-			r = 255;
-			g = Math.round(60.0f + factor * 155.0f);
-			b = Math.round(60.0f * (1.0f - factor));
-		} else {
-			float factor = (t - 0.5f) / 0.5f;
-			r = Math.round(255.0f + factor * (85.0f - 255.0f));
-			g = Math.round(215.0f + factor * (255.0f - 215.0f));
-			b = Math.round(factor * 136.0f);
-		}
-		return (r << 16) | (g << 8) | b;
+	// Minecraft 1.15 supports named formatting colors instead of RGB text.
+	public static ChatFormatting getLevelColor(float level) {
+		if (level <= 0.3f) return ChatFormatting.RED;
+		if (level <= 0.5f) return ChatFormatting.GOLD;
+		if (level <= 0.7f) return ChatFormatting.YELLOW;
+		return ChatFormatting.GREEN;
 	}
 
 	/**
 	 * Sends an on-screen overlay message with optional dynamic color styling.
 	 */
-	private static void sendFeedback(Minecraft client, MutableComponent message, int rgbColor) {
+	private static void sendFeedback(Minecraft client, Component message, ChatFormatting color) {
 		if (client.player == null) {
 			return;
 		}
 
 		if (ShhhBrightnessConfig.get().coloredText) {
-			message.withStyle(style -> style.withColor(TextColor.fromRgb(rgbColor)));
+			// The 1.15 overlay flattens components to plain text.
+			message = new TextComponent(message.withStyle(color).getColoredString());
 		}
 
 		client.player.displayClientMessage(message, true);

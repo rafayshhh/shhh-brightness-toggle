@@ -5,11 +5,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0+mc1.16.5] - 2026-11-26
+## [1.0.0+mc1.15.2] - 2026-12-18
 
 ### Ported
-- Initial port of Shhh Brightness Toggle to Minecraft 1.16.5 on Fabric.
-- Compiled against Java 8 bytecode, Fabric Loader >=0.14.21, and Fabric API 0.42.0+1.16 with official Mojang mappings.
+- Initial port of Shhh Brightness Toggle to Minecraft 1.15.2 on Fabric.
+- Compiled against Java 8 bytecode, Fabric Loader >=0.14.21, and Fabric API 0.28.5+1.15 with official Mojang mappings.
 - Re-architected project for pre-1.18 single sourceSet merged jar layout.
 
 ### Features
@@ -21,6 +21,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dynamic color feedback on on-screen actionbar messages and slider labels, changing from red at low brightness to yellow at mid levels and green at maximum.
 - Colored feedback toggle in settings for players who prefer uncolored text.
 - In-game settings screen with a toggle button, brightness slider, and colored messages switch.
-- Mod Menu 1.16.23 integration for Minecraft 1.16.5 as an optional dependency.
+- Mod Menu 1.10.7 integration for Minecraft 1.15.2 as an optional dependency.
 - JSON configuration file (`.minecraft/config/shhh-brightness-toggle.json`) that saves settings and recovers automatically if corrupted.
 - Client-side only design with zero server network traffic.

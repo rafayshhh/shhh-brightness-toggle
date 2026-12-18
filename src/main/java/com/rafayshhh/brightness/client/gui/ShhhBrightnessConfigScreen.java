@@ -1,20 +1,15 @@
 package com.rafayshhh.brightness.client.gui;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.rafayshhh.brightness.client.ShhhBrightnessToggleClient;
 import com.rafayshhh.brightness.client.config.ShhhBrightnessConfig;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.TextColor;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraft.network.chat.TranslatableComponent;
 
 /**
- * In-game configuration screen for Shhh Brightness Toggle (Minecraft 1.18.2).
+ * In-game configuration screen for Shhh Brightness Toggle (Minecraft 1.15.2).
  * Accessible via Mod Menu or custom keybinds.
  */
 public class ShhhBrightnessConfigScreen extends Screen {
@@ -46,16 +41,16 @@ public class ShhhBrightnessConfigScreen extends Screen {
 
 		// 2. Brightness Level Slider (10% to 100%)
 		double initialSliderValue = (ShhhBrightnessConfig.get().level - 0.1) / 0.9;
-		AbstractSliderButton slider = new AbstractSliderButton(centerX, startY + 28, 210, 20, TextComponent.EMPTY, initialSliderValue) {
+		AbstractSliderButton slider = new AbstractSliderButton(centerX, startY + 28, 210, 20, initialSliderValue) {
 			@Override
 			protected void updateMessage() {
 				float currentLevel = ShhhBrightnessConfig.get().level;
 				int percent = Math.round(currentLevel * 100.0f);
-				MutableComponent text = new TranslatableComponent("shhh-brightness-toggle.config.level", percent);
+				Component text = new TranslatableComponent("shhh-brightness-toggle.config.level", percent);
 				if (ShhhBrightnessConfig.get().coloredText) {
-					text.withStyle(style -> style.withColor(TextColor.fromRgb(ShhhBrightnessToggleClient.getLevelColor(currentLevel))));
+					text.withStyle(ShhhBrightnessToggleClient.getLevelColor(currentLevel));
 				}
-				setMessage(text);
+				setMessage(text.getColoredString());
 			}
 
 			@Override
@@ -68,11 +63,11 @@ public class ShhhBrightnessConfigScreen extends Screen {
 			}
 		};
 		int initialPercent = Math.round(ShhhBrightnessConfig.get().level * 100.0f);
-		MutableComponent initialSliderText = new TranslatableComponent("shhh-brightness-toggle.config.level", initialPercent);
+		Component initialSliderText = new TranslatableComponent("shhh-brightness-toggle.config.level", initialPercent);
 		if (ShhhBrightnessConfig.get().coloredText) {
-			initialSliderText.withStyle(style -> style.withColor(TextColor.fromRgb(ShhhBrightnessToggleClient.getLevelColor(ShhhBrightnessConfig.get().level))));
+			initialSliderText.withStyle(ShhhBrightnessToggleClient.getLevelColor(ShhhBrightnessConfig.get().level));
 		}
-		slider.setMessage(initialSliderText);
+		slider.setMessage(initialSliderText.getColoredString());
 		this.addButton(slider);
 
 		// 3. Colored Messages ON/OFF Toggle Button
@@ -85,11 +80,11 @@ public class ShhhBrightnessConfigScreen extends Screen {
 				ShhhBrightnessConfig.save();
 				button.setMessage(getColorToggleMessage());
 				int p = Math.round(config.level * 100.0f);
-				MutableComponent updatedText = new TranslatableComponent("shhh-brightness-toggle.config.level", p);
+				Component updatedText = new TranslatableComponent("shhh-brightness-toggle.config.level", p);
 				if (config.coloredText) {
-					updatedText.withStyle(style -> style.withColor(TextColor.fromRgb(ShhhBrightnessToggleClient.getLevelColor(config.level))));
+					updatedText.withStyle(ShhhBrightnessToggleClient.getLevelColor(config.level));
 				}
-				slider.setMessage(updatedText);
+				slider.setMessage(updatedText.getColoredString());
 			}
 		);
 		this.addButton(colorToggleButton);
@@ -97,17 +92,17 @@ public class ShhhBrightnessConfigScreen extends Screen {
 		// 4. Done Button
 		Button doneButton = new Button(
 			centerX, startY + 96, 210, 20,
-			CommonComponents.GUI_DONE,
+			new TranslatableComponent("gui.done").getString(),
 			button -> onClose()
 		);
 		this.addButton(doneButton);
 	}
 
 	@Override
-	public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
-		this.renderBackground(poseStack);
-		drawCenteredString(poseStack, this.font, this.title, this.width / 2, this.height / 4, 0xFFFFFF);
-		super.render(poseStack, mouseX, mouseY, partialTick);
+	public void render(int mouseX, int mouseY, float partialTick) {
+		this.renderBackground();
+		drawCenteredString(this.font, this.title.getString(), this.width / 2, this.height / 4, 0xFFFFFF);
+		super.render(mouseX, mouseY, partialTick);
 	}
 
 	@Override
@@ -118,17 +113,13 @@ public class ShhhBrightnessConfigScreen extends Screen {
 		}
 	}
 
-	private Component getToggleMessage() {
-		return CommonComponents.optionStatus(
-			new TranslatableComponent("shhh-brightness-toggle.config.toggle"),
-			ShhhBrightnessConfig.get().enabled
-		);
+	private String getToggleMessage() {
+		return new TranslatableComponent("shhh-brightness-toggle.config.toggle").getString() + ": "
+			+ new TranslatableComponent(ShhhBrightnessConfig.get().enabled ? "options.on" : "options.off").getString();
 	}
 
-	private Component getColorToggleMessage() {
-		return CommonComponents.optionStatus(
-			new TranslatableComponent("shhh-brightness-toggle.config.colored_text"),
-			ShhhBrightnessConfig.get().coloredText
-		);
+	private String getColorToggleMessage() {
+		return new TranslatableComponent("shhh-brightness-toggle.config.colored_text").getString() + ": "
+			+ new TranslatableComponent(ShhhBrightnessConfig.get().coloredText ? "options.on" : "options.off").getString();
 	}
 }
