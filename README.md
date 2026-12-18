@@ -76,7 +76,7 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 
 ### How to Install
 1. Make sure you have **Minecraft Forge 1.19.2** installed.
-2. Download `shhh-brightness-toggle-1.0.0+mc1.19.2-forge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and drop it into your `.minecraft/mods` folder.
+2. Download `shhh-brightness-toggle-1.0.1+mc1.19.2-forge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and drop it into your `.minecraft/mods` folder.
 3. Launch Minecraft with the Forge 1.19.2 profile.
 
 ---

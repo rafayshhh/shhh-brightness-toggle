@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.rafayshhh.brightness'
-version = '1.0.0+mc1.19.2-forge'
+version = '1.0.1+mc1.19.2-forge'
 base.archivesName = 'shhh-brightness-toggle'
 
 repositories {
@@ -70,6 +70,7 @@ unimined.minecraft {
 }
 
 processResources {
+    from('src/main/resources/assets/shhh-brightness-toggle/icon.png')
     inputs.property 'version', project.version
 
     filesMatching('META-INF/mods.toml') {

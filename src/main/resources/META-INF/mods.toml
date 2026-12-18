@@ -8,7 +8,7 @@ modId="shhh_brightness_toggle"
 version="${version}"
 displayName="Shhh Brightness Toggle"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle"
-logoFile="assets/shhh-brightness-toggle/icon.png"
+logoFile="icon.png"
 authors="RafayShhh"
 description='''
 A simple client-side brightness and fullbright mod for Minecraft 1.19.2 on Minecraft Forge.
