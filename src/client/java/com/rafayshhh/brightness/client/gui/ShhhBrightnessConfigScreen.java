@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 /**
- * In-game configuration screen for Shhh Brightness Toggle.
+ * In-game configuration screen for Shhh Fullbright Toggle.
  * Accessible via Mod Menu or custom keybinds.
  */
 public class ShhhBrightnessConfigScreen extends Screen {

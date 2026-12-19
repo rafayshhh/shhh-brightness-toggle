@@ -14,7 +14,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 
 /**
- * Main client entrypoint for Shhh Brightness Toggle.
+ * Main client entrypoint for Shhh Fullbright Toggle.
  * Handles keybind registration, gamma backup/restoration across game lifecycle events,
  * and dynamic color feedback (red at low brightness to green at high brightness).
  */

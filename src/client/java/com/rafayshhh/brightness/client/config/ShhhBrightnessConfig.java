@@ -14,7 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Thread-safe configuration manager for Shhh Brightness Toggle.
+ * Thread-safe configuration manager for Shhh Fullbright Toggle.
  * Handles loading, automatic error recovery, clamping, and dirty-checking saves.
  */
 public class ShhhBrightnessConfig {
@@ -49,7 +49,7 @@ public class ShhhBrightnessConfig {
 			try {
 				long fileSize = Files.size(CONFIG_PATH);
 				if (fileSize == 0) {
-					LOGGER.warn("[Shhh Brightness Toggle] Config file is empty. Restoring defaults.");
+					LOGGER.warn("[Shhh Fullbright Toggle] Config file is empty. Restoring defaults.");
 					instance = new ShhhBrightnessConfig();
 					needsRewrite = true;
 				} else {
@@ -57,17 +57,17 @@ public class ShhhBrightnessConfig {
 						instance = GSON.fromJson(reader, ShhhBrightnessConfig.class);
 					}
 					if (instance == null) {
-						LOGGER.warn("[Shhh Brightness Toggle] Config file contained null JSON. Restoring defaults.");
+						LOGGER.warn("[Shhh Fullbright Toggle] Config file contained null JSON. Restoring defaults.");
 						instance = new ShhhBrightnessConfig();
 						needsRewrite = true;
 					}
 				}
 			} catch (JsonParseException e) {
-				LOGGER.warn("[Shhh Brightness Toggle] Config file has invalid JSON syntax. Recovering with defaults: {}", e.getMessage());
+				LOGGER.warn("[Shhh Fullbright Toggle] Config file has invalid JSON syntax. Recovering with defaults: {}", e.getMessage());
 				instance = new ShhhBrightnessConfig();
 				needsRewrite = true;
 			} catch (Exception e) {
-				LOGGER.error("[Shhh Brightness Toggle] Failed to read config file. Using defaults.", e);
+				LOGGER.error("[Shhh Fullbright Toggle] Failed to read config file. Using defaults.", e);
 				instance = new ShhhBrightnessConfig();
 				needsRewrite = true;
 			}
@@ -123,7 +123,7 @@ public class ShhhBrightnessConfig {
 			instance.lastSavedColoredText = instance.coloredText;
 			instance.isInitialized = true;
 		} catch (Exception e) {
-			LOGGER.error("[Shhh Brightness Toggle] Failed to save config file", e);
+			LOGGER.error("[Shhh Fullbright Toggle] Failed to save config file", e);
 		}
 	}
 
