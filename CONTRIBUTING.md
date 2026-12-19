@@ -1,4 +1,4 @@
-# Contributing to Shhh Brightness Toggle
+# Contributing to Shhh Fullbright Toggle
 
 ## Choose the right branch
 

@@ -2,6 +2,8 @@
 
 [Download a JAR](../README.md#supported-versions) · [Fabric](#fabric) · [Forge](#forge) · [NeoForge](#neoforge) · [Build from source](../CONTRIBUTING.md)
 
+The [download table](../README.md#supported-versions) covers 50 combinations across 31 game versions. The 53 tagged releases include earlier patches.
+
 Start with the game version in your launcher, then find it under your loader. **Java** is the runtime for playing. The loader and API columns show the versions used to build each port. A compatible loader may also work. Check the linked release in the [download table](../README.md#supported-versions) for its supported range.
 
 Each branch link opens the source for one build. `main` contains Fabric 26.3. The Minecraft 1.21 Fabric build uses `1.21.0` in its branch and JAR names.

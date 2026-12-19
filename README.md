@@ -1,30 +1,26 @@
-<div align="center">
+# Shhh Fullbright Toggle
 
-<img src="docs/images/icon.png" alt="" width="104" height="104" />
+Press **B** to light up a dark mineshaft, then press it again to restore normal brightness.
 
-# Shhh Brightness Toggle
+[**Download on CurseForge**](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle) · [All 50 builds](#supported-versions)
 
-**Press <kbd>B</kbd> to brighten a cave. Press it again to return to normal.**
+![A mineshaft viewed from the same spot at normal brightness and fullbright](docs/images/cave-comparison.jpg)
 
-[![CurseForge](https://img.shields.io/badge/CurseForge-Files-F16436?style=flat-square&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle/files/all?page=1&pageSize=50&showAlphaFiles=show)
-[![GitHub releases](https://img.shields.io/badge/GitHub-50_builds-24292f?style=flat-square&logo=github&logoColor=white)](#supported-versions)
-[![License](https://img.shields.io/badge/License-MIT-39765b?style=flat-square)](LICENSE)
+## Compatibility
 
-[**Find your download**](#supported-versions) · [Install](#installation) · [Controls](#controls) · [Changelog](CHANGELOG.md)
+| Loader | Required alongside the mod |
+| --- | --- |
+| Fabric | Fabric API for the same Minecraft version. Mod Menu is optional. |
+| Forge | Matching Forge loader |
+| NeoForge | Matching NeoForge loader |
 
-</div>
-
-Shhh Brightness Toggle is a client-side fullbright mod for **Fabric, Forge and NeoForge** on Minecraft Java Edition. Adjust brightness from **10% to 100%** without adding a Night Vision icon or potion particles. Only your view changes. There’s nothing to install on the server.
-
-<p align="center">
-  <img src="docs/images/showcase-comparison.jpg" alt="The same mineshaft at normal brightness on the left and 100% fullbright on the right" width="850" />
-</p>
+Fullbright changes your view. It leaves world lighting and mob spawning alone. Check server rules before use.
 
 ## Installation
 
 1. Check the **Minecraft version and loader** in your launcher profile. For example, Minecraft 1.21.1 has three separate downloads.
 2. Choose the matching file on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle/files/all?page=1&pageSize=50&showAlphaFiles=show) or use the [table below](#supported-versions). On GitHub, open **Assets** and download the `.jar` file. The ZIP and tar.gz archives contain source code.
-3. Close Minecraft and place the JAR in that profile’s `mods/` folder. When updating, remove the previous Shhh Brightness Toggle JAR so only one copy remains.
+3. Close Minecraft and place the JAR in that profile’s `mods/` folder. When updating, remove the previous mod JAR so only one copy remains.
 4. **Fabric** also needs [Fabric API](https://modrinth.com/mod/fabric-api) for your game version. [Mod Menu](https://modrinth.com/mod/modmenu) adds a settings screen. **Forge** and **NeoForge** need neither of these Fabric mods.
 5. Launch the profile, enter a world and press <kbd>B</kbd> to toggle brightness.
 
@@ -32,15 +28,19 @@ Check the [loader and Java requirements](docs/versions.md) if you are setting up
 
 ## Controls
 
+[Shhh Fullbright Toggle](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle) and [Shhh Builder](https://www.curseforge.com/minecraft/mc-mods/shhh-builder) both use **B**, **↑** and **↓**. In **Options → Controls → Key Binds**, give one mod three unused keys.
+
+Released builds may appear under the original name **Shhh Brightness Toggle**.
+
 | Default key | Action |
 | :---: | --- |
 | <kbd>B</kbd> | Switch between fullbright and normal brightness |
 | <kbd>↑</kbd> | Raise brightness by 10 percentage points, up to 100% |
 | <kbd>↓</kbd> | Lower brightness by 10 percentage points, down to 10% |
 
-Change the keys under **Options → Controls → Shhh Brightness Toggle**. On newer versions, open **Key Binds** inside Controls.
+Change the keys under **Options → Controls → Key Binds**. Search for “brightness” or “fullbright”.
 
-- **Fabric** — Open **Mods → Shhh Brightness Toggle → Configure** with Mod Menu installed. The keys work without Mod Menu.
+- **Fabric** — Open **Mods → the brightness mod → Configure** with Mod Menu installed. The keys work without Mod Menu.
 - **Forge and NeoForge** — Use `/shhh` for settings or `/shhh toggle` to switch brightness from chat.
 
 <details>
@@ -67,6 +67,8 @@ The mod remembers whether fullbright is enabled. Set `level` from `0.1` to `1.0`
 </details>
 
 ## Supported versions
+
+The [53 tagged releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases) include three superseded patches. The table links the latest release for each supported combination.
 
 **50 builds across 31 Minecraft versions** · 28 Fabric · 10 Forge · 12 NeoForge
 
@@ -113,6 +115,16 @@ The NeoForge build for Minecraft 26.4 was tested with the **beta loader** `26.4.
 - **The game crashes when entering a world or opening settings.** Use [1.0.1](CHANGELOG.md) for Fabric 1.21.10, Fabric 1.20.6 or Forge 1.19.2. Other builds have their own release numbers.
 - **The brightness message appears but the scene stays dark.** Temporarily disable shader packs and try again. Some shaders replace the lighting that the mod adjusts.
 - **A key does nothing.** Check for conflicting bindings in Controls and try a free key while in a world.
+
+## Build and test
+
+Use JDK 25 for Fabric 26.3. From the repository root in PowerShell, run
+
+```powershell
+.\gradlew.bat clean build
+```
+
+This branch (`main`) builds only Fabric 26.3 and has no automated test sources. The wrapper writes the mod JAR to `build/libs/` in the Gradle project. See the [branch guide](docs/versions.md) for other targets.
 
 [Report a bug](https://github.com/rafayshhh/shhh-brightness-toggle/issues/new?template=bug_report.yml) · [Request a feature or port](https://github.com/rafayshhh/shhh-brightness-toggle/issues/new?template=feature_request.yml) · [Build from source](CONTRIBUTING.md)
 
