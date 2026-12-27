@@ -2,7 +2,7 @@
 
 <img src="docs/images/icon.png" alt="Shhh Brightness Toggle Icon" width="128" height="128" />
 
-# Shhh Brightness Toggle
+# Shhh Fullbright Toggle for 26.1 (Fabric)
 
 **A simple client-side brightness and fullbright mod for Minecraft 26.1 on Fabric.**
 
@@ -23,17 +23,17 @@
 
 ## Getting started
 
-This branch targets **Minecraft 26.1 with Fabric**. Install the matching Fabric API alongside the mod. Remove older copies of the mod from the same instance before launching.
+[**Download v1.0.0 for Minecraft 26.1 · Fabric**](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc26.1) · [All versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
 
-[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+| Minecraft | Loader used to build | Java runtime |
+| --- | --- | --- |
+| 26.1 | Fabric 0.20.1 | 25 |
 
-## Supported Versions
+1. Install [Fabric API](https://modrinth.com/mod/fabric-api) for 26.1 alongside the mod. This build uses Fabric API 0.145.1+26.1. Mod Menu is optional.
+2. Under **Assets**, select `shhh-brightness-toggle-1.0.0+mc26.1.jar`. Close Minecraft and replace any previous copy in the profile’s `mods/` folder.
+3. Enter a world and press **B** to toggle fullbright. Use **↑** and **↓** to adjust the level.
 
-| Minecraft Version | Mod Loader | Status |
-| :--- | :--- | :--- |
-| 26.1 | Fabric | Released |
-
----
+[Installation details](#requirements-and-installation) · [Controls](#default-controls) · [Build from source](#building-from-source)
 
 ## Screenshots
 
@@ -103,7 +103,7 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ### How to Install
 1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 26.1.
 2. Download **[Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)** and drop the `.jar` file into your `.minecraft/mods` folder.
-3. Download `shhh-brightness-toggle-1.0.0+mc26.1.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
+3. Download `shhh-brightness-toggle-1.0.0+mc26.1.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc26.1)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
 4. (Optional) Put **[Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu)** into `.minecraft/mods` if you want to open the config screen in-game.
 
 ---
