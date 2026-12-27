@@ -2,7 +2,7 @@
 
 <img src="docs/images/icon.png" alt="Shhh Brightness Toggle Icon" width="128" height="128" />
 
-# Shhh Brightness Toggle
+# Shhh Fullbright Toggle for 26.4 (Fabric)
 
 **A simple client-side brightness and fullbright mod for Minecraft 26.4 on Fabric.**
 
@@ -23,43 +23,17 @@
 
 ## Getting started
 
-This branch targets **Minecraft 26.4 with Fabric**. Install the matching Fabric API alongside the mod. Remove older copies of the mod from the same instance before launching.
+[**Download v1.0.0 for Minecraft 26.4 · Fabric**](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc26.4) · [All versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
 
-[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+| Minecraft | Loader used to build | Java runtime |
+| --- | --- | --- |
+| 26.4 | Fabric 0.20.1 | 25 |
 
-## Supported Versions
+1. Install [Fabric API](https://modrinth.com/mod/fabric-api) for 26.4 alongside the mod. This build uses Fabric API 0.169.3+26.4. Mod Menu is optional.
+2. Under **Assets**, select `shhh-brightness-toggle-1.0.0+mc26.4.jar`. Close Minecraft and replace any previous copy in the profile’s `mods/` folder.
+3. Enter a world and press **B** to toggle fullbright. Use **↑** and **↓** to adjust the level.
 
-| Minecraft Version | Mod Loader | Status | Branch |
-| :--- | :--- | :--- | :--- |
-| 26.4 | Fabric | Released | [`mc/26.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.4) |
-| 26.3 | Fabric | Released | [`main`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/main) |
-| 26.3 | NeoForge | Released | [`mc/26.3-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.3-neoforge) |
-| 26.2 | Fabric | Released | [`mc/26.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.2) |
-| 26.1.2 | Fabric | Released | [`mc/26.1.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.1.2) |
-| 26.1.1 | Fabric | Released | [`mc/26.1.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.1.1) |
-| 26.1 | Fabric | Released | [`mc/26.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/26.1) |
-| 1.21.11 | Fabric | Released | [`mc/1.21.11`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.11) |
-| 1.21.10 | Fabric | Released | [`mc/1.21.10`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.10) |
-| 1.21.8 | Fabric | Released | [`mc/1.21.8`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.8) |
-| 1.21.5 | Fabric | Released | [`mc/1.21.5`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.5) |
-| 1.21.4 | Fabric | Released | [`mc/1.21.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.4) |
-| 1.21.1 | Fabric | Released | [`mc/1.21.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.1) |
-| 1.21.1 | NeoForge | Released | [`mc/1.21.1-neoforge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.1-neoforge) |
-| 1.21 | Fabric | Released | [`mc/1.21.0`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.21.0) |
-| 1.20.6 | Fabric | Released | [`mc/1.20.6`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.6) |
-| 1.20.4 | Fabric | Released | [`mc/1.20.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.4) |
-| 1.20.2 | Fabric | Released | [`mc/1.20.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.2) |
-| 1.20.1 | Fabric | Released | [`mc/1.20.1`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.1) |
-| 1.20.1 | Forge | Released | [`mc/1.20.1-forge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.20.1-forge) |
-| 1.19.4 | Fabric | Released | [`mc/1.19.4`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.19.4) |
-| 1.19.2 | Fabric | Released | [`mc/1.19.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.19.2) |
-| 1.19.2 | Forge | Released | [`mc/1.19.2-forge`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.19.2-forge) |
-| 1.18.2 | Fabric | Released | [`mc/1.18.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.18.2) |
-| 1.16.5 | Fabric | Released | [`mc/1.16.5`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.16.5) |
-| 1.12.2 | Forge | Released | [`mc/1.12.2`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.12.2) |
-| 1.8.9 | Forge | Released | [`mc/1.8.9`](https://github.com/rafayshhh/shhh-brightness-toggle/tree/mc/1.8.9) |
-
----
+[Installation details](#requirements-and-installation) · [Controls](#default-controls) · [Build from source](#building-from-source)
 
 ## Screenshots
 
@@ -136,7 +110,7 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 ### How to Install
 1. Make sure you have **[Fabric Loader](https://fabricmc.net/use/)** installed for Minecraft 26.4.
 2. Download **[Fabric API](https://modrinth.com/mod/fabric-api)** and drop the `.jar` file into your `.minecraft/mods` folder.
-3. Download `shhh-brightness-toggle-1.0.0+mc26.4.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
+3. Download `shhh-brightness-toggle-1.0.0+mc26.4.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc26.4)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and put it into `.minecraft/mods`.
 4. (Optional) Put **[Mod Menu](https://modrinth.com/mod/modmenu)** into `.minecraft/mods` if you want to open the config screen in-game.
 
 ---
