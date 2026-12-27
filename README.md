@@ -18,6 +18,8 @@ Fullbright changes your view. It leaves world lighting and mob spawning alone. C
 
 ## Installation
 
+For **Fabric 26.3**, open [GitHub release v1.0.0](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0) and select `shhh-brightness-toggle-1.0.0+mc26.3.jar` under **Assets**. For another version or loader, use the [download table](#supported-versions).
+
 1. Check the **Minecraft version and loader** in your launcher profile. For example, Minecraft 1.21.1 has three separate downloads.
 2. Choose the matching file on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle/files/all?page=1&pageSize=50&showAlphaFiles=show) or use the [table below](#supported-versions). On GitHub, open **Assets** and download the `.jar` file. The ZIP and tar.gz archives contain source code.
 3. Close Minecraft and place the JAR in that profile’s `mods/` folder. When updating, remove the previous mod JAR so only one copy remains.
