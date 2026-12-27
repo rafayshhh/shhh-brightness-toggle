@@ -2,7 +2,7 @@
 
 <img src="docs/images/icon.png" alt="Shhh Brightness Toggle Icon" width="128" height="128" />
 
-# Shhh Brightness Toggle
+# Shhh Fullbright Toggle for 1.20.4 (Forge)
 
 **A simple client-side brightness and fullbright mod for Minecraft 1.20.4 on Minecraft Forge.**
 
@@ -22,17 +22,17 @@
 
 ## Getting started
 
-This branch targets **Minecraft 1.20.4 with Forge**. Use the Forge build for this exact game version. Remove older copies of the mod from the same instance before launching.
+[**Download v1.0.0 for Minecraft 1.20.4 · Forge**](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc1.20.4-forge) · [All versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
 
-[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+| Minecraft | Loader used to build | Java runtime |
+| --- | --- | --- |
+| 1.20.4 | Forge 49.2.13 | 17 |
 
-## Supported Versions
+1. Choose the Forge profile for Minecraft 1.20.4. Fabric API is unnecessary.
+2. Under **Assets**, select `shhh-brightness-toggle-1.0.0+mc1.20.4-forge.jar`. Close Minecraft and replace any previous copy in the profile’s `mods/` folder.
+3. Enter a world and press **B** to toggle fullbright. Use **↑** and **↓** to adjust the level.
 
-| Minecraft Version | Mod Loader | Status |
-| :--- | :--- | :--- |
-| 1.20.4 | Forge | Released |
-
----
+[Installation details](#requirements-and-installation) · [Controls](#default-controls) · [Build from source](#building-from-source)
 
 ## What the Mod Does
 
