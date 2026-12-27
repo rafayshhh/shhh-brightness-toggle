@@ -2,7 +2,7 @@
 
 <img src="docs/images/icon.png" alt="Shhh Brightness Toggle Icon" width="128" height="128" />
 
-# Shhh Brightness Toggle
+# Shhh Fullbright Toggle for 1.19.2 (Forge)
 
 **A simple client-side brightness and fullbright mod for Minecraft 1.19.2 on Minecraft Forge.**
 
@@ -23,17 +23,19 @@
 
 ## Getting started
 
-This branch targets **Minecraft 1.19.2 with Forge**. Use the Forge build for this exact game version. Remove older copies of the mod from the same instance before launching.
+[**Download v1.0.1 for Minecraft 1.19.2 · Forge**](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.1%2Bmc1.19.2-forge) · [All versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
 
-[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+| Minecraft | Loader used to build | Java runtime |
+| --- | --- | --- |
+| 1.19.2 | Forge 43.5.0 | 17 |
 
-## Supported Versions
+1. Choose the Forge profile for Minecraft 1.19.2. Fabric API is unnecessary.
+2. Under **Assets**, select `shhh-brightness-toggle-1.0.1+mc1.19.2-forge.jar`. Close Minecraft and replace any previous copy in the profile’s `mods/` folder.
+3. Enter a world and press **B** to toggle fullbright. Use **↑** and **↓** to adjust the level.
 
-| Minecraft Version | Mod Loader | Status |
-| :--- | :--- | :--- |
-| 1.19.2 | Forge | Released |
+**Update from 1.0.0** to avoid the Mods screen crash.
 
----
+[Installation details](#requirements-and-installation) · [Controls](#default-controls) · [Build from source](#building-from-source)
 
 ## What the Mod Does
 
@@ -76,7 +78,7 @@ You can rebind all three keys in **Options -> Controls -> Key Binds**:
 
 ### How to Install
 1. Make sure you have **Minecraft Forge 1.19.2** installed.
-2. Download `shhh-brightness-toggle-1.0.1+mc1.19.2-forge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and drop it into your `.minecraft/mods` folder.
+2. Download `shhh-brightness-toggle-1.0.1+mc1.19.2-forge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.1%2Bmc1.19.2-forge)** or **[CurseForge](https://www.curseforge.com/minecraft/mc-mods/shhh-brightness-toggle)** and drop it into your `.minecraft/mods` folder.
 3. Launch Minecraft with the Forge 1.19.2 profile.
 
 ---
