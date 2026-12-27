@@ -2,7 +2,7 @@
 
 <img src="docs/images/icon.png" alt="Shhh Brightness Toggle Icon" width="128" height="128" />
 
-# Shhh Brightness Toggle
+# Shhh Fullbright Toggle for 1.12.2 (Forge)
 
 **A simple client-side brightness and fullbright mod for Minecraft 1.12.2 on Minecraft Forge.**
 
@@ -22,17 +22,17 @@
 
 ## Getting started
 
-This branch targets **Minecraft 1.12.2 with Forge**. Use the Forge build for this exact game version. Remove older copies of the mod from the same instance before launching.
+[**Download v1.0.0 for Minecraft 1.12.2 · Forge**](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc1.12.2) · [All versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
 
-[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+| Minecraft | Loader used to build | Java runtime |
+| --- | --- | --- |
+| 1.12.2 | Forge 14.23.5.2860 | 8 |
 
-## Supported Versions
+1. Choose the Forge profile for Minecraft 1.12.2. Fabric API is unnecessary.
+2. Under **Assets**, select `shhh-brightness-toggle-1.0.0+mc1.12.2.jar`. Close Minecraft and replace any previous copy in the profile’s `mods/` folder.
+3. Enter a world and press **B** to toggle fullbright. Use **↑** and **↓** to adjust the level.
 
-| Minecraft Version | Mod Loader | Status |
-| :--- | :--- | :--- |
-| 1.12.2 | Forge | Released |
-
----
+[Installation details](#requirements-and-installation) · [Controls](#default-controls) · [Build from source](#building-from-source)
 
 ## What the Mod Does
 
@@ -42,7 +42,6 @@ This branch targets **Minecraft 1.12.2 with Forge**. Use the Forge build for thi
 - **No potion icons or particles**: Operates cleanly without applying fake Night Vision status effects, ensuring zero potion swirls on your screen and no potion icon in your inventory or HUD.
 - **Zero options.txt tampering**: Operates in memory and restores your vanilla brightness setting automatically on world leave, disconnect, or game shutdown.
 - **In-game config screen**: Access the settings GUI via the `/shhh` command or via the Forge Mods list screen ("Config" button).
-- **OptiFine Compatible**: Fully compatible with OptiFine 1.12.2 HD U and standard 1.12.2 visual enhancements.
 - **Saves your settings**: Preferences are saved in `.minecraft/config/shhh-brightness-toggle.json` and recover automatically if corrupted.
 - **Client-side only**: Everything runs on your computer. It sends no network packets to servers and does not need to be installed on any server you play on.
 
