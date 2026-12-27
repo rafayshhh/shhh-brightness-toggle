@@ -2,7 +2,7 @@
 
 <img src="docs/images/icon.png" alt="Shhh Brightness Toggle Icon" width="128" height="128" />
 
-# Shhh Brightness Toggle
+# Shhh Fullbright Toggle for 26.4 (NeoForge)
 
 **A simple client-side brightness and fullbright mod for Minecraft 26.4 on NeoForge.**
 
@@ -23,17 +23,19 @@
 
 ## Getting started
 
-This branch targets **Minecraft 26.4 with NeoForge**. Use the NeoForge build for this exact game version. Remove older copies of the mod from the same instance before launching.
+[**Download v1.0.0 for Minecraft 26.4 · NeoForge**](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc26.4-neoforge) · [All versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
 
-[Install this version](#requirements-and-installation) · [Default controls](#default-controls) · [Build locally](#building-from-source) · [All supported versions](https://github.com/rafayshhh/shhh-brightness-toggle#supported-versions)
+| Minecraft | Loader used to build | Java runtime |
+| --- | --- | --- |
+| 26.4 | NeoForge 26.4.0.31-beta | 25 |
 
-## Supported Versions
+1. Choose the NeoForge profile for Minecraft 26.4. Fabric API is unnecessary.
+2. Under **Assets**, select `shhh-brightness-toggle-1.0.0+mc26.4-neoforge.jar`. Close Minecraft and replace any previous copy in the profile’s `mods/` folder.
+3. Enter a world and press **B** to toggle fullbright. Use **↑** and **↓** to adjust the level.
 
-| Minecraft Version | Mod Loader | Status |
-| :--- | :--- | :--- |
-| 26.4 | NeoForge | Released |
+This build uses a beta loader. Minecraft may display a startup warning.
 
----
+[Installation details](#requirements-and-installation) · [Controls](#default-controls) · [Build from source](#building-from-source)
 
 ## What the Mod Does
 
@@ -79,7 +81,7 @@ This port was tested with a beta build of NeoForge. Minecraft displays a beta wa
 
 ### How to Install
 1. Make sure you have **NeoForge for Minecraft 26.4** installed.
-2. Download `shhh-brightness-toggle-1.0.0+mc26.4-neoforge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases)** and drop it into your `.minecraft/mods` folder.
+2. Download `shhh-brightness-toggle-1.0.0+mc26.4-neoforge.jar` from **[GitHub Releases](https://github.com/rafayshhh/shhh-brightness-toggle/releases/tag/v1.0.0%2Bmc26.4-neoforge)** and drop it into your `.minecraft/mods` folder.
 3. Launch Minecraft with the NeoForge 26.4 profile.
 
 ---
